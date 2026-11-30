@@ -139,63 +139,159 @@
     ],
     [
       "notes/mathematical-notes/calculus/final-review/MAT1011-final-review.pdf",
-      "29e2e6c0d84710bdf190c89722728dd37bc1adab8dad7e7ed7dbb87cd39d1b0e"
+      "ae5ea15605a94671ea72fab2fa86466584fa1ecde06f34e01f8480fb6e7e75ef"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/all.html",
-      "72f3775caddeff4d559cae30b8c7cda9987450780ded10c0567a35efb2b0e601"
+      "5adcc658e2858ba888f87a36986cee3012751624ce2ec4a08863910e331a5785"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week01.png",
+      "5d6f8676298d74b32899e2b75b6039095074926305db680d79146fcdf4c020c9"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week02.png",
+      "f91d2afef222d8aead90b6aaad0f112cb719e58993062ff7de1c4753be4df376"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week03.png",
+      "898d8380d937874925a8036d9af75945bb0fafb546847d09cbb1ccd0b4f4591a"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week04.png",
+      "b0d092a5405f6b99825a7aaf211bce6a21ef541fca0a56ffff8cac05e9050014"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week05.png",
+      "cc2ca786eec5e89fb893a1b45e162a35d8771a6bfb5027c25bc6b852d4f92929"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week06.png",
+      "bac95225364054c665be4d72f89acdc336e76dce0a7b0c0c989512d1eec7bc7c"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week07.png",
+      "1203cc27a67336de0023cfde9725409aec7fc0d927e9e032f4c4bf4480735029"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week08.png",
+      "de9780f86f676a8938f1cbedf3ed1f4fbec068543e3eb1ec97d5bcc482786a64"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week09.png",
+      "8a6e51e4d9142dbafe7ccdc2a61d9f686af45e7fb78d06d52fdbea9839155dc8"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week10.png",
+      "d0e4220f53b46b5e664a313b664cb390c9bbd538c4ff138d2f54e09257c909b2"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week11.png",
+      "7b5d6d0e2a5a382488ebed585c73151551a4bb889550fa8717fe6d3ef7a1e1fd"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/figures/week12.png",
+      "c99efa6d9d9c81c7fbd884d4caaf6861f9dfede95fc77fef2399b5bf5d500d6a"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/index.html",
-      "d4880ad038523c50bd58037b9897d10731d3b4d8ad56510e7cf3be845607e5b0"
+      "8633e1800caf8de451fc7189e15acaf3b65e38a1f9601ad82a8ab1dcea4d6f4c"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week01.html",
-      "f1bbfe223e9360ea5424804d04f086f250480586de7cf1f4fad472dd81031cb0"
+      "25cd6540b5ffaa400bb6f1367d3825b5aa8c6b827a404d72b45fa15ec965539e"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week01.pdf",
+      "b81ce185a6827d0a26c22059c4d083e80f65b7b3b050269bb3f18b6c7da66563"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week02.html",
-      "2ad5f2f4c3a5cfc040e00b5d61a100f9d448b7efd315bca4f5591e2e965108dd"
+      "57ae021a580fec146048c168910c0500560297038c322cea1c127037871dbf33"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week02.pdf",
+      "12f1ddbdc1e7c20547b338031a0def45ad81c1d74ce55f38e8cbbb0150ef04dc"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week03.html",
-      "9790f9e9f2970253869895180cbcee6cfe7d70c6c987095bf067574a7bdf3c2f"
+      "34581c11044335323369241507d00471dcb9c928938efd355c7f4c92dd4e05fa"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week03.pdf",
+      "09b6489f79f73584c1b49999374facee6bb1c6f1e98a484d101bc516b8731ed2"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week04.html",
-      "b0805a90db4c80737e4a770f62a7c93bc8e67472a4da00bdd4f1ade049485890"
+      "fb97c188f79bcb072224243bb86e1e52fc3c455efd9ddd639d36fae5d72d999f"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week04.pdf",
+      "4d04bcce3250beb583cdafb5974d7de5d82d4dab30222ff65b356f0599ea4e0f"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week05.html",
-      "51a300977985a44fb8049e590afe4bd2338d784351f5bffe2cdb22c496be2856"
+      "4ab5137ab25b41be0781bdbdd6c06fe20d304163c7c3f3ebbe0e7206921bdf91"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week05.pdf",
+      "2a146f97ebd047af7478b2bee87524d5d45cd01de8ba919ee4f4540f74ee3ac6"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week06.html",
-      "f27246ac03164bd633f955de4d2e9f117832a1f0b377206ee9c8fe7ae4d8f026"
+      "3da501b5a028fe99b3711bad3e9a7d1ca9a291c0a20acb2b5f0b7bc8444e5168"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week06.pdf",
+      "a8558539537b2120d481fee0357ca93b6f8840f2336d859b93479bb71c327ad0"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week07.html",
-      "d1e58f28396f87afcb98cca599540672e2881c35023ee22217be05cf4b5d431c"
+      "16750bbd6f11eba553d1e5cd59f330d5fa99b9d9d7bc8c8a6d37496665586eaf"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week07.pdf",
+      "2085c09b7afa6b2bdbc14d3b19ba6b654a55f1aeb81fef01d8b240fe78986b04"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week08.html",
-      "310a0b2254d7e79ec58bdc5b081bfc1553ea577392237ac355d19ebcb79d66ad"
+      "ce62347df2ab65bb90e76dfc7b5e11bb554d6ddea6865299edf268821eedd001"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week08.pdf",
+      "68fd83bd3709c0a76c2e7969b531b91ca1194400c60fba957972ce8b69d022b5"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week09.html",
-      "9c8a7694a2ad637726ade5e593aa577128f0cc5a1e2f7a777c1a6ac5d9bdfb5b"
+      "219fb00bf80d8d20890abc02ddca410def87bfd6426ab748422bb4a1f83a401a"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week09.pdf",
+      "ec27cd8cd1f9d063a8635a06fd091fff5833d252ffa92c179216d037355a63c6"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week10.html",
-      "414d7f79c93fdd71d14521b493349f084aaec44c2c75166fdcebcd24863a3867"
+      "bbdb708cc60684b7b91070e7b29eb4285d52b1c4550079e98d199d2d00853d6f"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week10.pdf",
+      "b5ffc5797b8869c60201bbc86aa24680ea87e1efa55a9c2dc92e5889fa45e62e"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week11.html",
-      "7a6d92aac30b432abbe5bed5df7d7fabf7995d6732c16cd2ae4b4a334b2ef7d7"
+      "dde9a6863763f381f0a8899b4ef4cc620b8d84d39e106082aac1346241ee5991"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week11.pdf",
+      "213df9fdfaafc1a2c75c3d4d06e5711ef04e4e26fbe039588aaa8005cf4cc906"
     ],
     [
       "notes/mathematical-notes/calculus/final-review/week12.html",
-      "243a3b1b2d24195b1c9fcedde9ae0d599412e19b5ac3c0ba4b758bf7ad65b28f"
+      "c8db6ee11a8fd54d9efc0d390976c970e7bec12ae7953b3e76e63cbbb511e541"
+    ],
+    [
+      "notes/mathematical-notes/calculus/final-review/week12.pdf",
+      "f9da1b73d9736938846c94778053bbff5117bacbdad3afac99ef25e452a4b03e"
     ],
     [
       "notes/mathematical-notes/calculus/image-1.png",

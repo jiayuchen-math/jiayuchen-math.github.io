@@ -10,12 +10,18 @@ S(f,P,\xi)=\sum f(\xi_i)\Delta x_i.
 $$
 $m_i=\inf_{[x_{i-1},x_i]}f$, $M_i=\sup f$. Integrability means the tagged sums have one limit as $\|P\|\to0$, for every choice of tags.
 
+::: {.theorem}
+
 **Darboux criterion.**
 $$
 f\text{ integrable}\iff
 \forall\varepsilon>0\ \exists P:\quad U(f,P)-L(f,P)<\varepsilon.
 $$
 Refining a partition raises $L$ and lowers $U$.
+
+:::
+
+![week05: a geometric view of the main idea](figures/week05.png)
 
 ## The same criterion settles the examples
 
@@ -28,6 +34,17 @@ Refining a partition raises $L$ and lowers $U$.
 Boundedness is required. Near an infinite endpoint or an unbounded singularity, use an improper integral.
 
 ## Integrals preserve estimates
+
+::: {.example}
+
+**Lecture 15, without FTC.** For $f(x)=x^2$ on $[0,1]$, right endpoints give
+$$
+\frac1n\sum_{k=1}^n\left(\frac kn\right)^2
+=\frac{n(n+1)(2n+1)}{6n^3}\longrightarrow\frac13.
+$$
+The equal-partition upper and lower sums differ by $1/n$. Every tagged sum lies between them, so $\int_0^1x^2dx=1/3$ directly from the definition.
+
+:::
 
 $$
 \int_a^b(\alpha f+\beta g)=\alpha\int_a^bf+\beta\int_a^bg,\qquad
@@ -46,12 +63,98 @@ F'(x)=f(x),\qquad
 $$
 If $G'=f$ and $f$ is integrable, then $\int_a^bf=G(b)-G(a)$.
 
+::: {.example}
+
 **Variable endpoints.**
 $$
 \frac d{dx}\int_{x^2}^{\sin x}\sqrt{1+t^2}\,dt
 =\sqrt{1+\sin^2x}\cos x-2x\sqrt{1+x^4}.
 $$
 
+:::
+
+
+::: {.example}
+
 **Homework 5 restriction.** That sheet forbids FTC. Use sums or Darboux estimates there, even though FTC is available later.
 
+:::
+
+
+::: {.remark}
+
 **Check.** For a sign function jumping at $0$, the accumulated integral is continuous but not differentiable at $0$.
+
+:::
+
+## The quantifiers behind integrability — Lectures 15–16
+
+::: {.definition}
+
+**Mesh and all tags.** $\|P\|=\max_i\Delta x_i$. Riemann integrability means
+$$
+\forall\varepsilon>0\ \exists\delta>0:
+\|P\|<\delta\Rightarrow |S(f,P,\xi)-J|<\varepsilon
+\quad\text{for all tags }\xi.
+$$
+The lower integral is $\underline J=\sup_P L(f,P)$; the upper integral is $\overline J=\inf_P U(f,P)$. For bounded $f$, integrability is equivalent to $\underline J=\overline J$, or $U-L\to0$ as the mesh tends to $0$.
+
+:::
+
+
+::: {.definition}
+
+**Uniform continuity.** For every $\varepsilon>0$ there is $\delta>0$ such that, for *all* $x,y$ in the domain,
+$$
+|x-y|<\delta\Rightarrow |f(x)-f(y)|<\varepsilon.
+$$
+Continuity permits $\delta$ to depend on the base point; uniform continuity does not. A continuous function on $[a,b]$ is uniformly continuous. The function $1/x$ on $(0,1)$ is continuous but not uniformly continuous.
+
+:::
+
+
+::: {.proof}
+
+**Compactness step.** If uniform continuity on $[a,b]$ failed, choose $x_n,y_n$ with $|x_n-y_n|<1/n$ but $|f(x_n)-f(y_n)|\ge\varepsilon_0$. A subsequence of $x_n$ converges in $[a,b]$; the corresponding $y_n$ has the same limit. Continuity contradicts the last inequality.
+
+**One good partition is enough.** Given $P_0$ with small $U-L$, refine an arbitrary fine partition by $P_0$. Only the finitely many cells containing old partition points can change significantly. Their total length tends to $0$, and boundedness controls their contribution. This proves the mesh version of Darboux's criterion.
+
+:::
+
+
+::: {.example}
+
+**A discontinuity need not ruin the integral.** Define $f(0)=0$, $f(x)=\sin(1/x)$ for $x>0$. On $[\eta,1]$ use uniform continuity; on $[0,\eta]$ use $|f|\le1$. The latter contributes at most $2\eta$ to $U-L$. Hence $f$ is integrable on $[0,1]$.
+
+The same split handles bounded functions whose discontinuities form a sequence with only finitely many accumulation points. Do not assume arbitrary bounded functions are integrable.
+
+:::
+
+## Integral identities worth proving — Lectures 17–18
+
+::: {.theorem}
+
+**Additivity and positivity.** $\int_a^bf=\int_a^cf+\int_c^bf$; reversing bounds changes the sign. If continuous $f\ge0$ is not identically zero, then $\int_a^bf>0$: positivity at one point persists on a short interval.
+
+**Cauchy–Schwarz.** For continuous $f,g$,
+$$
+\left(\int_a^b fg\right)^2\le
+\left(\int_a^bf^2\right)\left(\int_a^bg^2\right).
+$$
+Expand $\int(f-tg)^2\ge0$ and require its quadratic discriminant to be nonpositive. The integral average is $f_{\rm av}=(b-a)^{-1}\int_a^bf$; for continuous $f$, it is attained as a value of $f$.
+
+:::
+
+
+::: {.remark}
+
+**FTC is local.** If $f$ is integrable and $|f|\le M$, its accumulated integral satisfies $|F(y)-F(x)|\le M|y-x|$. Thus $F$ is continuous even at a jump of $f$. For Riemann's function $T$, $F\equiv0$, so $F'=0$ everywhere although $T$ is not identically zero. The continuity hypothesis in $F'=f$ matters.
+
+:::
+
+
+::: {.remark .web-only}
+
+**Lecture route.** **L15:** Partitions, tags, Riemann sums and integral definition; **L16:** Boundedness, Darboux criteria, uniform continuity and integrable examples; **L17:** Integral rules, positivity, Cauchy–Schwarz and integral mean value; **L18:** Accumulated integrals, FTC, counterexamples and variable limits.
+
+:::

@@ -1,0 +1,62 @@
+[
+  {
+    "week": 1,
+    "pages": 2,
+    "firstPage": 2
+  },
+  {
+    "week": 2,
+    "pages": 2,
+    "firstPage": 4
+  },
+  {
+    "week": 3,
+    "pages": 2,
+    "firstPage": 6
+  },
+  {
+    "week": 4,
+    "pages": 2,
+    "firstPage": 8
+  },
+  {
+    "week": 5,
+    "pages": 2,
+    "firstPage": 10
+  },
+  {
+    "week": 6,
+    "pages": 2,
+    "firstPage": 12
+  },
+  {
+    "week": 7,
+    "pages": 2,
+    "firstPage": 14
+  },
+  {
+    "week": 8,
+    "pages": 2,
+    "firstPage": 16
+  },
+  {
+    "week": 9,
+    "pages": 3,
+    "firstPage": 18
+  },
+  {
+    "week": 10,
+    "pages": 3,
+    "firstPage": 21
+  },
+  {
+    "week": 11,
+    "pages": 2,
+    "firstPage": 24
+  },
+  {
+    "week": 12,
+    "pages": 2,
+    "firstPage": 26
+  }
+]

@@ -2,15 +2,26 @@
 
 **Lectures 28–31.** Cauchy MVT, L'Hôpital, orders of smallness, Taylor formula, error estimates.
 
+::: {.theorem}
+
 **Cauchy MVT.** If $f,g\in C[a,b]$ are differentiable on $(a,b)$, then for some $c\in(a,b)$,
 $$
 [f(b)-f(a)]g'(c)=[g(b)-g(a)]f'(c).
 $$
 Writing a ratio also needs a nonzero denominator.
 
+:::
+
+
+::: {.theorem}
+
 **L'Hôpital.** For the $0/0$ or $\infty/\infty$ case, with differentiability on a punctured one-sided interval and $g'\ne0$, a limit of $f'/g'$ gives the corresponding limit of $f/g$. Check these conditions at each repetition.
 
 Convert $0\cdot\infty$ into a quotient. For $f^g$ with $f>0$, study $g\ln f$. Subtracting infinities is often better handled by rationalization.
+
+:::
+
+![week08: a geometric view of the main idea](figures/week08.png)
 
 ## Keep exactly the order you need
 
@@ -40,13 +51,20 @@ f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k
 $$
 where $\xi$ lies between $a$ and $x$. If $|f^{(n+1)}|\le M$, the absolute error is at most $M|x-a|^{n+1}/(n+1)!$.
 
-With $f\in C^n$ near $a$, the Peano remainder is $o((x-a)^n)$. It gives a limit, not an explicit finite error bound.
+With $f\in C^n$ near $a$, the Peano remainder is $o((x-a)^n)$. In fact the lecture only needs the $n$th derivative to exist at $a$, with lower derivatives defined nearby. It gives a limit, not an explicit finite error bound.
+
+::: {.example}
 
 **Cancellation.**
 $$
 \lim_{x\to0}\frac{e^x-1-x}{x^2}=\frac12,\qquad
 \lim_{x\to0}\frac{\sin x-x\cos x}{x^3}=\frac13.
 $$
+
+:::
+
+
+::: {.example}
 
 **Homework 9, Q2(a).**
 $$
@@ -55,5 +73,82 @@ e^{\sin x}=1+x+\frac{x^2}{2}-\frac{x^4}{8}
 $$
 Substitute $\sin x=x-x^3/6+x^5/120+o(x^5)$ into the exponential polynomial. Track every term through degree five.
 
+:::
+
+
+::: {.theorem}
+
 **Newton again.** Near a simple root $r$, with $|f'|\ge m>0$ and $|f''|\le M$, Taylor yields
-$|x_{n+1}-r|\le M|x_n-r|^2/(2m)$ while the iterates stay in that neighborhood.
+
+$$
+|x_{n+1}-r|\le\frac{M}{2m}|x_n-r|^2.
+$$
+The bound applies while the iterates stay in that neighborhood.
+
+:::
+
+## What the tests do not say — Lectures 28–30
+
+::: {.example}
+
+**L'Hôpital is sufficient, not necessary.** With $f(x)=x^2\sin(1/x)$, $g(x)=x$, the quotient $f/g\to0$, but
+$$
+\frac{f'}{g'}=2x\sin(1/x)-\cos(1/x)
+$$
+has no limit. Failure of the derivative ratio does not disprove the original limit. Applying the rule to a quotient with a nonzero finite numerator or denominator is invalid.
+
+:::
+
+
+::: {.theorem}
+
+**Growth and smallness.** As $x\to\infty$, for $\alpha,b>0$,
+$$
+\ln x=o(x^\alpha),\qquad x^\alpha=o(e^{bx}).
+$$
+As $x\to0$, $\sin(kx)\sim kx$, $1-\cos(kx)\sim k^2x^2/2$, $e^x-1\sim x$, and $\ln(1+x)\sim x$.
+
+For $n\ge0$, integration preserves a controlled order:
+$$
+\int_0^x o(t^n)dt=o(x^{n+1}),\qquad
+\int_0^x O(t^n)dt=O(x^{n+1}).
+$$
+Bound the integrand by $\varepsilon|t|^n$ or $C|t|^n$ and integrate. Products and compositions also require tracking the order of every factor.
+
+:::
+
+
+::: {.remark}
+
+**Do not differentiate an $o$-term without extra hypotheses.** Set $r(0)=0$, $r(x)=x^3\sin(1/x^2)$ otherwise. Then $r=o(x^2)$, but $r'(x)=3x^2\sin(1/x^2)-2\cos(1/x^2)$ is not $o(x)$.
+
+A Peano polynomial at one point need not imply smoothness nearby. The flat function $f(x)=e^{-1/x^2}$ for $x\ne0$, $f(0)=0$, has every derivative at $0$ equal to $0$, yet is positive away from $0$. A Taylor polynomial is a finite approximation; equality with an infinite Taylor series is a separate claim.
+
+:::
+
+
+::: {.proof}
+
+**Uniqueness of the Taylor polynomial.** If two polynomials of degree at most $n$ differ by $o((x-a)^n)$, take their lowest nonzero coefficient, say of degree $k\le n$. Dividing by $(x-a)^k$ produces a nonzero constant on one side and a quantity tending to $0$ on the other. Thus the polynomials coincide.
+
+:::
+
+## Approximate an integral, then bound the error — Lecture 31
+
+::: {.example}
+
+**A non-elementary primitive is no obstacle.** For $0\le a\le1$,
+$$
+\int_0^a e^{-t^2}dt
+=a-\frac{a^3}{3}+\frac{a^5}{10}+R,\qquad |R|\le\frac{a^7}{42}.
+$$
+Use the degree-two polynomial of $e^{-u}$ with $u=t^2$. Its remainder is bounded by $t^6/6$; integrate the bound. For limits with variable upper endpoints, expand the integrand first and integrate each retained term.
+
+:::
+
+
+::: {.remark .web-only}
+
+**Lecture route.** **L28:** Cauchy MVT, L'Hôpital and indeterminate forms; **L29:** Relative growth, little-o, big-O and operations on estimates; **L30:** Peano and Lagrange Taylor formulae, uniqueness and counterexamples; **L31:** Taylor calculations, integral approximation and Newton error estimates.
+
+:::

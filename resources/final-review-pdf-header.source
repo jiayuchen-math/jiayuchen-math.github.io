@@ -1,0 +1,25 @@
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup{font=small,skip=3pt}
+\definecolor{revieworange}{HTML}{FFF0E1}
+\definecolor{reviewgreen}{HTML}{E9F7E9}
+\definecolor{reviewpurple}{HTML}{EFEDFB}
+\definecolor{reviewblue}{HTML}{20549A}
+\tcbset{reviewbase/.style={enhanced,breakable,boxrule=0pt,leftrule=1pt,arc=0pt,outer arc=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,boxsep=1pt,before skip=3pt,after skip=3pt}}
+\newtcolorbox{reviewdefinition}{reviewbase,colback=revieworange,colframe=orange!50!black}
+\newtcolorbox{reviewtheorem}{reviewbase,colback=revieworange,colframe=orange!50!black}
+\newtcolorbox{reviewexample}{reviewbase,colback=reviewgreen,colframe=green!40!black}
+\newtcolorbox{reviewremark}{reviewbase,colback=reviewpurple,colframe=violet!50!black}
+\newtcolorbox{reviewexercise}{reviewbase,colback=reviewgreen,colframe=green!40!black}
+\newenvironment{reviewproof}{\begingroup\color{reviewblue}}{\endgroup}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{7pt}{4pt}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}

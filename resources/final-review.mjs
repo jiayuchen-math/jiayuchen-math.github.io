@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {renderArticle,escape as E} from './knowledge-markdown.mjs';
+import {escape as E} from './knowledge-markdown.mjs';
+import {renderReview as renderArticle} from './review-markdown.mjs';
 import {shell} from './ui-shell.mjs';
 import {decodeHTML} from 'entities';
+import {createHash} from 'node:crypto';
 
 export const reviewDirectory='notes/mathematical-notes/calculus/final-review';
 export const reviewWeeks=[
@@ -21,19 +23,22 @@ export const reviewWeeks=[
 ].map(([title,chinese,first,last],i)=>({week:i+1,title,chinese,first,last,slug:'week'+String(i+1).padStart(2,'0')}));
 export const addedFinalReviewFiles=new Set([
  ...reviewWeeks.flatMap(w=>['html','md'].map(ext=>`${reviewDirectory}/${w.slug}.${ext}`)),
+ ...reviewWeeks.flatMap(w=>[`${reviewDirectory}/figures/${w.slug}.png`,`${reviewDirectory}/${w.slug}.pdf`]),
  ...['index.html','all.html','all.md','MAT1011-final-review.pdf'].map(f=>`${reviewDirectory}/${f}`)
 ]);
 const range=w=>`Lectures ${w.first}–${w.last}`;
 const explanation='周次按 Lecture 主题推定，并非官方课表。以课件编号核对内容；正文沿用课程英文术语。';
 export function buildFinalReview(root){
  const read=f=>fs.readFileSync(path.join(root,f),'utf8').replaceAll('\r\n','\n');
+ const version=name=>createHash('sha256').update(read('resources/assets/'+name)).digest('hex').slice(0,12);
  const save=(f,v)=>{fs.mkdirSync(path.dirname(path.join(root,f)),{recursive:true});fs.writeFileSync(path.join(root,f),f.endsWith('.html')?unify(f,v):v)};
  function unify(file,html){
   let body=html.match(/<main>([\s\S]*?)<\/main>/)[1];
   const title=file.endsWith('/index.html')?'MAT1011 · Final Review':file.endsWith('/all.html')?'MAT1011 · Final Review · Complete notes':'MAT1011 · '+decodeHTML(body.match(/<h1>([\s\S]*?)<\/h1>/)[1]);
   const toc=body.match(/<nav class="contents"[\s\S]*?<\/nav>/)?.[0]||'';
   body=body.replace(/<nav class="contents"[\s\S]*?<\/nav>/,'').replace(/<h1[^>]*>[\s\S]*?<\/h1>/,'');
-  return shell({title,body:'<div class="final-review">'+body+'<p class="review-date">MAT1011 · Revision notes · 2026-11-30</p></div>',url:'/en/'+file,kind:toc?'article':'directory',toc,head:'<meta name="description" content="MAT1011 final revision: 12 concise weeks, Lectures 1–49, worked examples and proof sketches."><link rel="stylesheet" href="/en/resources/assets/katex/katex.min.css"><link rel="stylesheet" href="/en/resources/assets/final-review.css">',scripts:['/en/resources/assets/final-review.js']});
+  if(file.endsWith('/index.html'))body=body.replace('<p>Definitions · hypotheses · worked examples · short proofs</p>','<p class="review-key"><span class="statement">定义与定理</span><span class="example">例题与练习</span><span class="remark">备注与易错点</span><span class="proof">证明</span></p><p class="meta">12 幅数学示意图 · 每周 2–3 页 · 可逐周下载 PDF</p>');
+  return shell({title,body:'<div class="final-review">'+body+'<p class="review-date">MAT1011 · Revision notes · 2026-11-30</p></div>',url:'/en/'+file,kind:toc?'article':'directory',toc,head:'<meta name="description" content="MAT1011 final revision: 12 concise weeks, Lectures 1–49, worked examples and proof sketches."><link rel="stylesheet" href="/en/resources/assets/katex/katex.min.css"><link rel="stylesheet" href="/en/resources/assets/final-review.css?v='+version('final-review.css')+'">',scripts:['/en/resources/assets/final-review.js?v='+version('final-review.js')]});
  }
  const prefix='/en/'+reviewDirectory+'/';
  const source=w=>read('resources/content/final-review/'+w.slug+'.md');
@@ -46,7 +51,7 @@ export function buildFinalReview(root){
   const title=`Week ${w.week} · ${w.title}`;
   const nav='<nav class="weeknav" aria-label="Weeks">'+(prev?`<a rel="prev" href="${prev.slug}.html">← Week ${prev.week}</a>`:'<span></span>')+`<a href="index.html">全部 12 周</a>`+(next?`<a rel="next" href="${next.slug}.html">Week ${next.week} →</a>`:'<span></span>')+'</nav>';
   save(`${reviewDirectory}/${w.slug}.md`,w.body);
-  save(`${reviewDirectory}/${w.slug}.html`,head(title)+`<header><p class="eyebrow">${range(w)} · FINAL REVISION</p><h1>${E(title)}</h1><p class="chinese" lang="zh-CN">${E(w.chinese)}</p><p class="meta" lang="zh-CN">${explanation}</p></header>`+toc(rendered.contents)+`<article>${rendered.html}</article>`+nav+`<p class="source"><a href="${w.slug}.md" download>Markdown 源文</a> · <a href="/en/notes/mathematical-notes/weekly.html?course=calculus&amp;type=html">周次入口</a></p>`+foot);
+  save(`${reviewDirectory}/${w.slug}.html`,head(title)+`<header><p class="eyebrow">${range(w)} · FINAL REVISION</p><h1>${E(title)}</h1><p class="chinese" lang="zh-CN">${E(w.chinese)}</p><p class="meta" lang="zh-CN">${explanation}</p></header>`+toc(rendered.contents)+`<article>${rendered.html}</article>`+nav+`<p class="source"><a href="${w.slug}.pdf">本周 PDF</a> · <a href="${w.slug}.md" download>Markdown 源文</a> · <a href="/en/notes/mathematical-notes/weekly.html?course=calculus&amp;type=html">周次入口</a></p>`+foot);
  }
  const all='# MAT1011 · Final Review\n\nLectures 1–49. Twelve topic-based revision weeks; week numbers are inferred, not the official timetable. Prepared for final revision, with selected homework examples and proof sketches.\n\n'+weeks.map(w=>`# Week ${w.week} · ${w.title}\n\n${w.body.trim()}\n`).join('\n');
  save(`${reviewDirectory}/all.md`,all);

@@ -2,9 +2,20 @@
 
 **Lectures 11–14.** Extrema, mean value theorem, convexity, Newton iteration, antiderivatives.
 
+::: {.theorem}
+
 **Extreme value theorem.** A continuous function on $[a,b]$ attains its maximum and minimum. Check endpoints, stationary points, and points where the derivative fails.
 
+:::
+
+
+::: {.theorem}
+
 **Fermat.** An interior local extremum at a differentiability point has $f'(c)=0$. The function $x^3$ shows the converse fails.
+
+:::
+
+![week04: a geometric view of the main idea](figures/week04.png)
 
 ## One theorem, several uses
 
@@ -18,13 +29,19 @@ Subtract the secant line and apply Rolle.
 - $|f'|\le M$ implies $|f(x)-f(y)|\le M|x-y|$.
 - $f'>0$ implies strict increase.
 
-**Homework 3, Q2(b).** If $f(0)=0$, set $H(x)=(1-x)f(x)$. Since $H(0)=H(1)=0$, Rolle gives
+::: {.example}
+
+**Homework 3, Q2(b).** If $f\in C[0,1]$ is differentiable on $(0,1)$ and $f(0)=0$, set $H(x)=(1-x)f(x)$. Since $H(0)=H(1)=0$, Rolle gives
 $$
 (1-c)f'(c)=f(c).
 $$
 Choose the auxiliary function to make the desired expression its derivative.
 
+:::
+
 ## One graph
+
+::: {.example}
 
 **Homework 5, Q1.** For $f(x)=x/(1+x^2)$,
 $$
@@ -38,6 +55,8 @@ $$
 f(y)\ge f(x)+f'(x)(y-x).
 $$
 $f''(c)=0$ alone gives neither an extremum nor an inflection point.
+
+:::
 
 ## Newton comes from the tangent
 
@@ -59,3 +78,69 @@ $$
 \int\cos x\,dx=\sin x+C.
 $$
 Differentiate an answer to check it.
+
+## The tests, with their conditions — Lectures 11–13
+
+::: {.theorem}
+
+**Rolle.** If $f\in C[a,b]$, $f$ is differentiable on $(a,b)$ and $f(a)=f(b)$, then some $c\in(a,b)$ satisfies $f'(c)=0$.
+
+**Proof.** EVT gives extrema. If $f$ is not constant, at least one is attained in the interior; Fermat applies there. If $f$ is constant, every interior point works.
+
+**First derivative test.** At a critical point of a continuous function, a sign change $+\to-$ in $f'$ gives a local maximum, and $-\to+$ gives a local minimum. Without a sign change there is no such conclusion.
+
+**Second derivative test.** If $f'(c)=0$ and $f''$ is continuous near $c$, then $f''(c)>0$ gives a strict local minimum; $f''(c)<0$ gives a strict local maximum. The case $f''(c)=0$ is inconclusive.
+
+:::
+
+
+::: {.definition}
+
+**Convexity.** On an interval $I$,
+$$
+f((1-t)x+ty)\le(1-t)f(x)+tf(y),\qquad 0<t<1.
+$$
+For differentiable $f$, this is equivalent to $f'$ being nondecreasing, and to the graph lying above every tangent. Reverse the inequalities for concavity. Strict convexity permits $f''=0$ at isolated points: $x^4$ is an example.
+
+An inflection point requires a change of concavity and a tangent, which may be vertical. The curve $x^{1/3}$ illustrates the vertical case; $x^4$ shows why $f''(c)=0$ is insufficient.
+
+:::
+
+
+::: {.example}
+
+**Lecture 13, curve sketch.** For $g(x)=(x+1)^2/(1+x^2)$, write $g=1+2x/(1+x^2)$. The earlier calculation gives a minimum $g(-1)=0$, a maximum $g(1)=2$, horizontal asymptote $y=1$ and inflection abscissae $-\sqrt3,0,\sqrt3$.
+
+Sketch in this order: domain and symmetry; intercepts and asymptotes; sign of $g'$; sign of $g''$; endpoint behavior.
+
+:::
+
+
+::: {.example}
+
+**Lecture 11, refraction.** Minimize travel time, not path length. If the speeds are $c_1,c_2$, differentiating the two distance terms gives
+$$
+\frac{\sin\theta_1}{c_1}=\frac{\sin\theta_2}{c_2},
+$$
+where angles are measured from the interface normal.
+
+:::
+
+## Piecewise primitives — Lecture 14
+
+::: {.example}
+
+**Join the constants.** A primitive of $|x-a|$ is
+$$
+F(x)=\tfrac12(x-a)|x-a|+C.
+$$
+Check the derivative at $x=a$ separately. For a piecewise integrand, integrate on each subinterval and choose constants so that the proposed primitive joins continuously; then check differentiability at the join. A jump in the integrand cannot be the derivative of a differentiable function on an interval.
+
+:::
+
+
+::: {.remark .web-only}
+
+**Lecture route.** **L11:** EVT, Fermat, critical points, refraction, Rolle and MVT; **L12:** Monotonicity, extrema tests and convexity; **L13:** Inflection, curve sketching and Newton iteration; **L14:** Antiderivatives, indefinite integrals and piecewise joining.
+
+:::

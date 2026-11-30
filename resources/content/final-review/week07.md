@@ -9,11 +9,17 @@ $$
 $$
 For a real exponent $\alpha$, define $x^\alpha=e^{\alpha\ln x}$ on $x>0$. Then $(x^\alpha)'=\alpha x^{\alpha-1}$.
 
+::: {.theorem}
+
 **Logarithmic differentiation.** If $y=u(x)^{v(x)}>0$,
 $$
 \frac{y'}y=v'\ln u+v\frac{u'}u,\qquad u>0.
 $$
 For $y=x^x$, $y'=x^x(1+\ln x)$.
+
+:::
+
+![week07: a geometric view of the main idea](figures/week07.png)
 
 ## The number $e$ as a limit
 
@@ -55,6 +61,8 @@ $$
 (\operatorname{arsinh}x)'=\frac1{\sqrt{1+x^2}}.
 $$
 
+::: {.example}
+
 **Homework 8, Q2(a).** With $u=\arctan x$ and $dv=x^2dx$,
 $$
 \int_0^1x^2\arctan x\,dx
@@ -62,4 +70,95 @@ $$
 =\frac{\pi}{12}-\frac16+\frac{\ln2}{6}.
 $$
 
+:::
+
+
+::: {.remark}
+
 **Check.** $\arcsin(\sin x)=x$ only on the principal interval. $\ln|x|$ differentiates to $1/x$ on each component of $x\ne0$.
+
+:::
+
+## Complete the function tables — Lectures 24–27
+
+::: {.theorem}
+
+**Exponential and logarithmic laws.** $e^{x+y}=e^xe^y$, $e^{-x}=1/e^x$; $e^x$ is strictly increasing and convex, with limits $0$ and $\infty$ at the two infinite ends. For $a>0$, $a\ne1$,
+$$
+\log_a x=\frac{\ln x}{\ln a},\qquad
+(\log_a x)'=\frac1{x\ln a}.
+$$
+The general power rule and $\int x^\alpha dx$ apply on $x>0$; the exponent $-1$ is the logarithmic exception.
+
+:::
+
+
+::: {.definition}
+
+**The other three inverse trigonometric functions.** Use $\operatorname{arccot}x\in(0,\pi)$, $\operatorname{arcsec}x\in[0,\pi]\setminus\{\pi/2\}$, and $\operatorname{arccsc}x\in[-\pi/2,\pi/2]\setminus\{0\}$.
+$$
+\begin{aligned}
+(\operatorname{arccot}x)'&=-\frac1{1+x^2},&&x\in\mathbb R,\\
+(\operatorname{arcsec}x)'&=\frac1{|x|\sqrt{x^2-1}},&&|x|>1,\\
+(\operatorname{arccsc}x)'&=-\frac1{|x|\sqrt{x^2-1}},&&|x|>1.
+\end{aligned}
+$$
+$\arcsin x+\arccos x=\pi/2$, $\arctan x+\operatorname{arccot}x=\pi/2$, and $\operatorname{arcsec}x+\operatorname{arccsc}x=\pi/2$. Branch choices make these identities true.
+
+:::
+
+
+::: {.theorem}
+
+**Six hyperbolic functions.** In addition to $\sinh,\cosh,\tanh$, set $\coth=\cosh/\sinh$, $\operatorname{sech}=1/\cosh$, $\operatorname{csch}=1/\sinh$.
+$$
+\begin{aligned}
+(\coth x)'&=-\operatorname{csch}^2x,\\
+(\operatorname{sech}x)'&=-\operatorname{sech}x\tanh x,\\
+(\operatorname{csch}x)'&=-\operatorname{csch}x\coth x.
+\end{aligned}
+$$
+Also $\sinh2x=2\sinh x\cosh x$, $\cosh2x=\cosh^2x+\sinh^2x$, $1-\tanh^2x=\operatorname{sech}^2x$ and $\coth^2x-1=\operatorname{csch}^2x$. Read their antiderivatives by reversing the derivative rules.
+
+:::
+
+
+::: {.definition}
+
+**Inverse hyperbolic functions.** Besides $\operatorname{arsinh}$ above,
+$$
+\begin{aligned}
+\operatorname{arcosh}x&=\ln(x+\sqrt{x^2-1}),&&x\ge1,\\
+\operatorname{artanh}x&=\tfrac12\ln\frac{1+x}{1-x},&&|x|<1,\\
+\operatorname{arcoth}x&=\tfrac12\ln\frac{x+1}{x-1},&&|x|>1,\\
+\operatorname{arsech}x&=\ln\frac{1+\sqrt{1-x^2}}x,&&0<x\le1,\\
+\operatorname{arcsch}x&=\ln\left(\frac1x+\frac{\sqrt{1+x^2}}{|x|}\right),&&x\ne0.
+\end{aligned}
+$$
+Their derivatives, in the same order, are
+$$
+\frac1{\sqrt{x^2-1}},\quad\frac1{1-x^2},\quad\frac1{1-x^2},\quad
+-\frac1{x\sqrt{1-x^2}},\quad-\frac1{|x|\sqrt{1+x^2}}.
+$$
+For derivatives exclude the finite endpoints. To derive the first logarithmic form for $\operatorname{arsinh}$, solve $e^{2y}-2xe^y-1=0$ and choose the positive root for $e^y$.
+
+:::
+
+
+::: {.example}
+
+**Parts twice.** If $a^2+b^2>0$,
+$$
+\int e^{ax}\sin bx\,dx=
+\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
+$$
+The cosine version has numerator $a\cos bx+b\sin bx$. Differentiate to check the signs.
+
+:::
+
+
+::: {.remark .web-only}
+
+**Lecture route.** **L24:** Natural and general exponentials, powers, logarithmic differentiation; **L25:** General logarithms, e as a limit and indeterminate powers; **L26:** All six inverse trigonometric functions, branches, identities and derivatives; **L27:** All six hyperbolic functions and their inverses, identities and derivatives.
+
+:::

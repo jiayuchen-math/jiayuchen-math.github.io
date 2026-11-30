@@ -3,9 +3,13 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {reviewWeeks,reviewDirectory,addedFinalReviewFiles} from './final-review.mjs';
-import {renderArticle} from './knowledge-markdown.mjs';
+import {renderReview as renderArticle} from './review-markdown.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8').replaceAll('\r\n','\n');
+const coverage=JSON.parse(read('resources/data/mat1011-final-coverage.json'));
+const pageCounts=JSON.parse(read('resources/data/mat1011-review-pages.json'));
+assert.equal(pageCounts.length,12);assert(pageCounts.every(w=>w.pages>=1&&w.pages<=3),'Concise weekly PDFs');
+assert.deepEqual(coverage.flatMap(w=>w.lectures.map(([n])=>n)),Array.from({length:49},(_,i)=>i+1));
 assert.equal(reviewWeeks.length,12);
 assert.deepEqual(reviewWeeks.flatMap(w=>Array.from({length:w.last-w.first+1},(_,i)=>w.first+i)),Array.from({length:49},(_,i)=>i+1),'Every Lecture covered exactly once');
 let formulas=0;
@@ -16,6 +20,10 @@ for(const w of reviewWeeks){
  assert(html.includes(`Lectures ${w.first}–${w.last}`));
  assert(!html.includes('katex-error'));
  assert(!html.includes('&amp;amp;'),'No double-escaped titles');
+ assert(html.includes('class="note-card theorem"')||html.includes('class="note-card definition"'),'Core statement cards');
+ assert(html.includes('class="note-card example"'),'Worked example cards');
+ assert(html.includes(`src="figures/${w.slug}.png"`),'A mathematical figure in each week');
+ for(const [lecture,topic] of coverage[w.week-1].lectures){assert(lecture>=w.first&&lecture<=w.last);assert(original.includes(`**L${lecture}:** ${topic}`),'Every lecture route retained');}
  formulas+=[...html.matchAll(/<annotation encoding="application\/x-tex">/g)].length;
  assert(html.includes('Markdown 源文'));
  assert(html.includes('class="portal-topbar"'),'Use the shared site navigation');

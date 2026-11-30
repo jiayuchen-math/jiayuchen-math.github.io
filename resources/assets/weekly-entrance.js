@@ -5,8 +5,8 @@ const courses={
 const params=new URLSearchParams(location.search),course=params.get("course")||"calculus",type=params.get("type")||"pdf",data=courses[course];
 if(!data){location.replace("/en/notes/mathematical-notes/page.html");}
 if(data){
- if(course==='calculus'&&type==='html'){
-  data.weeks=Object.fromEntries(Array.from({length:12},(_,i)=>[i+1,{...data.weeks[i+1],html:'final-review/week'+String(i+1).padStart(2,'0')+'.html'}]));
+ if(course==='calculus'&&(type==='html'||type==='pdf')){
+  data.weeks=Object.fromEntries(Array.from({length:12},(_,i)=>[i+1,{...data.weeks[i+1],html:'final-review/week'+String(i+1).padStart(2,'0')+'.html',pdf:'final-review/week'+String(i+1).padStart(2,'0')+'.pdf'}]));
  }
  const base="/en/notes/mathematical-notes/"+(course==="calculus"?"calculus/":"linear-algebra/"),weeks=document.getElementById("weeks");
  if(course==='calculus'){
