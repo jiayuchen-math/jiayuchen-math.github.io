@@ -3,6 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {decodeHTML} from 'entities';
 import {shell} from './ui-shell.mjs';
+import {reviewWeeks,reviewDirectory} from './final-review.mjs';
 import {loadKnowledge,areas} from './build-knowledge.mjs';
 import {encyclopediaConnections,encyclopediaCoverage} from './encyclopedia-navigation.mjs';
 import {cleanPageCopy} from './editorial-copy.mjs';
@@ -159,6 +160,7 @@ export function buildPortal({root,books,links,programs,researchers,merged,resear
   });
   if(file.startsWith('resources/library-paths/'))extra.scripts=[...(extra.scripts||[]),'/en/resources/assets/paths.js'];
   body=body.replace(/<!-- banana-study:start -->[\s\S]*?<!-- banana-study:end -->/g,'')+bananaStudyReading(file);
+  if(file==='notes/mathematical-notes/page.html')body='<!-- final-review:start --><p><strong>'+link('/en/'+reviewDirectory+'/','MAT1011 Final Review · 12 weeks · Lectures 1–49')+'</strong> · '+link('/en/'+reviewDirectory+'/MAT1011-final-review.pdf','PDF')+'</p><!-- final-review:end -->'+body;
   let output=shell({title,body,url:href(file.replace(/index\.html$/,'')),kind,...extra});
   if(extra.translatedTitle)output=output.replace('<title>','<title id="translated-document-title">').replace('<h1>','<h1 id="translated-page-title">').replace('<span aria-current="page">','<span id="translated-breadcrumb-title" aria-current="page">');
   save(file,polishPage(output,file));
@@ -292,7 +294,7 @@ export function buildPortal({root,books,links,programs,researchers,merged,resear
  for(const file of passthrough){
   const old=read(file);if(!old.includes('<main'))continue;
   const title=text(old.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]||old.match(/<title>([\s\S]*?) · Jiayu Chen<\/title>/)?.[1]||'Mathematics');
-  let body=bodyOf(old).replace(/<!-- subject-landing:start -->[\s\S]*?<!-- subject-landing:end -->/g,'');
+  let body=bodyOf(old).replace(/<!-- subject-landing:start -->[\s\S]*?<!-- subject-landing:end -->/g,'').replace(/<!-- final-review:start -->[\s\S]*?<!-- final-review:end -->/g,'');
   if(file==='notes/reading-notes/library.html'){
    body=simplifyLibraryEntrance(body);
    const translated=translateEntranceHTML(body);
@@ -412,6 +414,7 @@ export function buildPortal({root,books,links,programs,researchers,merged,resear
  const personalNotes=personalNotesPage();
  bilingualPage('notes/index.html',personalNotes.english,personalNotes.chinese,'directory',{head:personalNotes.head});
  const notes=[];for(const file of walk('notes/mathematical-notes').filter(f=>/\/(?:MAweek\d+|LAweek\d+)\.html$/.test(f))){const html=read(file);notes.push({id:'note-'+digest(file).slice(0,12),type:'notes',title:text(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]||path.basename(file)),url:href(file),summary:brief(text(html.match(/<body[^>]*>([\s\S]*)<\/body>/)?.[1]||''),180),area:file.includes('calculus')?areas.analysis.title:areas.algebra.title})}
+ for(const w of reviewWeeks){const file=reviewDirectory+'/'+w.slug+'.html';notes.push({id:'mat1011-final-'+w.slug,type:'notes',title:'MAT1011 Final Review · Week '+w.week+' · '+w.title,chinese:w.chinese,url:href(file),summary:'Lectures '+w.first+'–'+w.last+'. Definitions, hypotheses, worked examples and proof sketches.',aliases:[w.chinese,'微积分期末复习','MAT1011'],area:areas.analysis.title})}
  // Keep individual notes searchable and saveable without duplicating the
  // existing course/week entrances on the personal-notes landing page.
  const searchCollections=collections.map(c=>({...c,rows:c.rows.map(r=>{const item={id:r.id,type:c.id,title:r.title,url:r.url,summary:brief(r.summary,160),area:r.fields.area||r.fields.topic||'',topics:r.fields.topic||r.fields.area||'',...r.chinese?{chinese:r.chinese}:{},...r.aliases?.length?{aliases:Array.isArray(r.aliases)?r.aliases:[r.aliases]}:{}};if(c.id==='library'||c.id==='links')item.author=r.subtitle;else if(r.author)item.author=r.author;if(c.id==='researchers')item.institution=r.subtitle;if(c.id==='programs')item.institution=programs.find(p=>p.id===r.id)?.institution||r.subtitle;if(r.termUrl)item.termUrl=r.termUrl;if(r.encyclopediaUrl)item.encyclopediaUrl=r.encyclopediaUrl;return item})}));

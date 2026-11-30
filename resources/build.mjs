@@ -171,6 +171,8 @@ function editPageCopy(dir){for(const entry of fs.readdirSync(path.join(root,dir)
 }}
 editPageCopy('');
 if(!process.argv.includes('--legacy')){
+ const {buildFinalReview}=await import('./final-review.mjs');
+ buildFinalReview(root);
  const {buildPortal}=await import('./build-portal.mjs');
  buildPortal({root,books,links,programs,researchers,merged,researcherFilters,applicationView,renderers:{library:literature,links:linkEntry,programs:program,researchers:researcherEntry}});
 }

@@ -32,10 +32,12 @@ import {addedExerciseFiles} from './test-calculus-exercises.mjs';
 import {addedLinearExerciseFiles} from './test-linear-exercises.mjs';
 import {priorCalculusSources,addedCalculusRevisionFiles} from './calculus-revisions.mjs';
 import './test-calculus-revisions.mjs';
+import {addedFinalReviewFiles} from './final-review.mjs';
+import './test-final-review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const archivedCourseSources={...priorCalculusSources,...legacyCourseSources,...priorLinearSources},newNoteFiles=new Set([...addedCourseFiles,...addedLinearFiles,...addedExerciseFiles,...addedLinearExerciseFiles,...addedCalculusRevisionFiles]);
+const archivedCourseSources={...priorCalculusSources,...legacyCourseSources,...priorLinearSources},newNoteFiles=new Set([...addedCourseFiles,...addedLinearFiles,...addedExerciseFiles,...addedLinearExerciseFiles,...addedCalculusRevisionFiles,...addedFinalReviewFiles]);
 const json = file => JSON.parse(read(file));
 const sha = value => createHash('sha256').update(value).digest('hex');
 const bytes = file => fs.statSync(path.join(root, file)).size;

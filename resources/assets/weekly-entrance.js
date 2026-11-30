@@ -5,7 +5,13 @@ const courses={
 const params=new URLSearchParams(location.search),course=params.get("course")||"calculus",type=params.get("type")||"pdf",data=courses[course];
 if(!data){location.replace("/en/notes/mathematical-notes/page.html");}
 if(data){
+ if(course==='calculus'&&type==='html'){
+  data.weeks=Object.fromEntries(Array.from({length:12},(_,i)=>[i+1,{...data.weeks[i+1],html:'final-review/week'+String(i+1).padStart(2,'0')+'.html'}]));
+ }
  const base="/en/notes/mathematical-notes/"+(course==="calculus"?"calculus/":"linear-algebra/"),weeks=document.getElementById("weeks");
+ if(course==='calculus'){
+  const review=document.createElement('p'),link=document.createElement('a');link.href=base+'final-review/';link.textContent='12 周 Final Review · Lectures 1–49 · 整册 PDF';review.appendChild(link);weeks.before(review);
+ }
  for(let week=1;week<=12;week++){const files=data.weeks[week]||{},link=document.createElement("a");link.className="week";link.dataset.week=String(week);link.href=files[type]?base+files[type]:"#";if(files[type]&&type!=="html"){link.target="_blank";link.rel="noopener"}weeks.appendChild(link)}
  let previousLanguage;
  const render=()=>{
