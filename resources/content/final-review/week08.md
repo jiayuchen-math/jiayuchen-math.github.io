@@ -1,6 +1,4 @@
-## Limits by derivatives; limits by polynomials
-
-**Lectures 28–31.** Cauchy MVT, L'Hôpital, orders of smallness, Taylor formula, error estimates.
+## L’Hôpital & Taylor
 
 ::: {.theorem}
 
@@ -12,7 +10,6 @@ Writing a ratio also needs a nonzero denominator.
 
 :::
 
-
 ::: {.theorem}
 
 **L'Hôpital.** For the $0/0$ or $\infty/\infty$ case, with differentiability on a punctured one-sided interval and $g'\ne0$, a limit of $f'/g'$ gives the corresponding limit of $f/g$. Check these conditions at each repetition.
@@ -21,9 +18,9 @@ Convert $0\cdot\infty$ into a quotient. For $f^g$ with $f>0$, study $g\ln f$. Su
 
 :::
 
-![week08: a geometric view of the main idea](figures/week08.png)
+![Week 8](figures/week08.png)
 
-## Keep exactly the order you need
+## Asymptotic expansions
 
 $$
 f=o(g)\iff f/g\to0,\qquad
@@ -42,7 +39,7 @@ e^x&=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3),\\
 \end{aligned}
 $$
 
-## A polynomial is not its remainder
+## Taylor remainders
 
 If $f\in C^{n+1}$ on an interval containing $a$ and $x$, then
 $$
@@ -63,18 +60,30 @@ $$
 
 :::
 
-
 ::: {.example}
 
-**Homework 9, Q2(a).**
+**Homework 9, Q2(a).** Expand $e^{\sin x}$ through degree five.
+
+Put $u=\sin x=x-x^3/6+x^5/120+o(x^5)$. Then
 $$
-e^{\sin x}=1+x+\frac{x^2}{2}-\frac{x^4}{8}
--\frac{x^5}{15}+o(x^5).
+\begin{aligned}
+u^2&=x^2-x^4/3+o(x^5),\\
+u^3&=x^3-x^5/2+o(x^5),\\
+u^4&=x^4+o(x^5),\qquad u^5=x^5+o(x^5).
+\end{aligned}
 $$
-Substitute $\sin x=x-x^3/6+x^5/120+o(x^5)$ into the exponential polynomial. Track every term through degree five.
+Substitute into $e^u=1+u+u^2/2+u^3/6+u^4/24+u^5/120+o(u^5)$:
+$$
+\begin{aligned}
+[x^3]&:\ -1/6+1/6=0,\\
+[x^4]&:\ -1/6+1/24=-1/8,\\
+[x^5]&:\ 1/120-1/12+1/120=-1/15.
+\end{aligned}
+$$
+Therefore
+$$e^{\sin x}=1+x+\frac{x^2}{2}-\frac{x^4}{8}-\frac{x^5}{15}+o(x^5).$$
 
 :::
-
 
 ::: {.theorem}
 
@@ -87,7 +96,21 @@ The bound applies while the iterates stay in that neighborhood.
 
 :::
 
-## What the tests do not say — Lectures 28–30
+::: {.proof}
+
+Taylor at $x_n$, evaluated at $r$, gives
+$$
+\begin{aligned}
+0=f(r)&=f(x_n)+f'(x_n)(r-x_n)
++\tfrac12f''(\xi_n)(r-x_n)^2,\\
+x_{n+1}-r&=\frac{f''(\xi_n)}{2f'(x_n)}(x_n-r)^2.
+\end{aligned}
+$$
+Taking absolute values gives the bound.
+
+:::
+
+## L’Hôpital: limits of the rule — Lectures 28–30
 
 ::: {.example}
 
@@ -98,7 +121,6 @@ $$
 has no limit. Failure of the derivative ratio does not disprove the original limit. Applying the rule to a quotient with a nonzero finite numerator or denominator is invalid.
 
 :::
-
 
 ::: {.theorem}
 
@@ -113,10 +135,9 @@ $$
 \int_0^x o(t^n)dt=o(x^{n+1}),\qquad
 \int_0^x O(t^n)dt=O(x^{n+1}).
 $$
-Bound the integrand by $\varepsilon|t|^n$ or $C|t|^n$ and integrate. Products and compositions also require tracking the order of every factor.
+Bound the integrand by $\varepsilon|t|^n$ or $C|t|^n$ and integrate.
 
 :::
-
 
 ::: {.remark}
 
@@ -126,14 +147,13 @@ A Peano polynomial at one point need not imply smoothness nearby. The flat funct
 
 :::
 
-
 ::: {.proof}
 
 **Uniqueness of the Taylor polynomial.** If two polynomials of degree at most $n$ differ by $o((x-a)^n)$, take their lowest nonzero coefficient, say of degree $k\le n$. Dividing by $(x-a)^k$ produces a nonzero constant on one side and a quantity tending to $0$ on the other. Thus the polynomials coincide.
 
 :::
 
-## Approximate an integral, then bound the error — Lecture 31
+## Integral approximation — Lecture 31
 
 ::: {.example}
 
@@ -142,10 +162,9 @@ $$
 \int_0^a e^{-t^2}dt
 =a-\frac{a^3}{3}+\frac{a^5}{10}+R,\qquad |R|\le\frac{a^7}{42}.
 $$
-Use the degree-two polynomial of $e^{-u}$ with $u=t^2$. Its remainder is bounded by $t^6/6$; integrate the bound. For limits with variable upper endpoints, expand the integrand first and integrate each retained term.
+Use the degree-two polynomial of $e^{-u}$ with $u=t^2$. Its remainder is bounded by $t^6/6$; integrate the bound.
 
 :::
-
 
 ::: {.remark .web-only}
 

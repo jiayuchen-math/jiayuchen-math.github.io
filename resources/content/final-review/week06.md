@@ -1,6 +1,4 @@
-## Integration rules and what an integral measures
-
-**Lectures 19–23.** Substitution, parts, area, volume, arc length, work, inverse functions, logarithm.
+## Substitution & parts
 
 $$
 \int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du,
@@ -12,13 +10,14 @@ For substitution, take $g\in C^1[a,b]$ and $f$ continuous on an interval contain
 ::: {.example}
 
 **Homework 6, Q1(a).**
+Set $u=x^3+2x+2$, so $du=(3x^2+2)dx$, with $u(0)=2$, $u(1)=5$.
 $$
-\int_0^1\frac{3x^2+2}{x^3+2x+2}\,dx=\ln\frac52.
+\int_0^1\frac{3x^2+2}{x^3+2x+2}\,dx
+=\int_2^5\frac{du}{u}
+=[\ln u]_2^5=\ln\frac52.
 $$
-The numerator is the derivative of the positive denominator.
 
 :::
-
 
 ::: {.example}
 
@@ -28,13 +27,12 @@ $$
 =\frac1n\sum_{k=1}^n\frac{k/n}{1+(k/n)^2}
 \longrightarrow\int_0^1\frac{x}{1+x^2}\,dx=\frac12\ln2.
 $$
-Identify the mesh and sample point before taking the limit.
 
 :::
 
-![week06: a geometric view of the main idea](figures/week06.png)
+![Week 6](figures/week06.png)
 
-## Draw one slice
+## Area, volume & arc length
 
 For upper curve $f$ and lower curve $g$,
 $$
@@ -50,11 +48,24 @@ $$
 L=\int_a^b\sqrt{1+(f')^2}\,dx,\qquad
 S=2\pi\int_a^b|f(x)|\sqrt{1+(f')^2}\,dx.
 $$
-For $y=x^3/12+1/x$, $1\le x\le4$, the square root becomes $x^2/4+1/x^2$. Thus $L=6$.
+
+::: {.example}
+
+**Arc length.** $y=x^3/12+1/x$, $1\le x\le4$.
+$$
+\begin{aligned}
+y'&=x^2/4-1/x^2,\\
+1+(y')^2&=(x^2/4+1/x^2)^2,\\
+L&=\int_1^4\left(\frac{x^2}{4}+\frac1{x^2}\right)dx
+=\left[\frac{x^3}{12}-\frac1x\right]_1^4=6.
+\end{aligned}
+$$
+
+:::
 
 Work is $\int F(x)\,dx$ with displacement and force in consistent units. A lifting problem needs a slice weight times its lifting distance.
 
-## Inverse means restricted domain
+## Inverse functions
 
 For a continuous strictly monotone $f$, the inverse exists on its image. If $f'(a)\ne0$,
 $$
@@ -70,7 +81,7 @@ $$
 $$
 For fixed $y>0$, differentiate $\ln(xy)-\ln x$ and evaluate at $x=1$. This proves the product law. Keep the positive domain when splitting logarithms.
 
-## Use symmetry before calculating — Lecture 19
+## Symmetry — Lecture 19
 
 ::: {.theorem}
 
@@ -83,7 +94,6 @@ For periodic $f$ of period $T$, the integral over any interval of length $T$ is 
 
 :::
 
-
 ::: {.example}
 
 **Trigonometric powers and Fourier-type integrals.** If a sine power is odd, save one $\sin x$ and substitute $u=\cos x$. If a cosine power is odd, save one $\cos x$ and use $u=\sin x$. For even powers use the half-angle identities.
@@ -92,11 +102,10 @@ Two applications of parts, with $n\ge1$ an integer, give
 $$
 \int_0^\pi x^2\cos(nx)\,dx=\frac{2\pi(-1)^n}{n^2}.
 $$
-Keep every boundary term. This is the basic calculation behind the lecture's Fourier-coefficient examples.
 
 :::
 
-## Two slices, one solid — Lectures 20–21
+## Shells & washers — Lectures 20–21
 
 ::: {.example}
 
@@ -111,7 +120,6 @@ $$
 The slice must be perpendicular to the rotation axis for washers, parallel for shells.
 
 :::
-
 
 ::: {.theorem}
 
@@ -135,7 +143,6 @@ The chain-rule argument alone would assume that the inverse is already different
 
 :::
 
-
 ::: {.theorem}
 
 **Logarithm facts.** $\ln$ is strictly increasing, strictly concave, and maps $(0,\infty)$ onto $\mathbb R$. For $x>-1$, $x\ne0$,
@@ -146,7 +153,6 @@ Integrate $1/(1+t)$, or compare tangent lines. The squeeze gives $\ln(1+x)/x\to1
 $\int x^n\ln x\,dx=x^{n+1}[\ln x/(n+1)-1/(n+1)^2]+C$ for $n\ne-1$.
 
 :::
-
 
 ::: {.remark .web-only}
 

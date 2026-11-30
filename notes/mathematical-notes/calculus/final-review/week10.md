@@ -1,6 +1,4 @@
-## Improper integrals: split first, then take limits
-
-**Lectures 38–43.** Cauchy criterion, comparison, absolute convergence, monotone sequences, Dirichlet and Abel tests, endpoint singularities.
+## Improper integrals
 
 $$
 \int_a^\infty f=\lim_{R\to\infty}\int_a^R f,\qquad
@@ -19,9 +17,9 @@ Absolute convergence implies convergence by $|\int_u^v f|\le\int_u^v|f|$.
 
 :::
 
-![week10: a geometric view of the main idea](figures/week10.png)
+![Week 10](figures/week10.png)
 
-## The two power tests go in opposite directions
+## Power tests & comparison
 
 $$
 \int_1^\infty x^{-p}dx<\infty\iff p>1,\qquad
@@ -35,23 +33,26 @@ For nonnegative integrands, domination by a convergent integral proves convergen
 $$
 \int_1^\infty\ln(1+x^{-p})\,dx<\infty\iff p>1.
 $$
-Parts gives, at $p=2$,
+At $p=2$, integrate on $[1,R]$ first:
 $$
-\int_1^\infty\ln(1+x^{-2})\,dx
-=-\ln2+2\int_1^\infty\frac{dx}{1+x^2}
-=\frac\pi2-\ln2.
+\begin{aligned}
+\int_1^R\ln(1+x^{-2})dx
+&=[x\ln(1+x^{-2})]_1^R+2\int_1^R\frac{dx}{1+x^2}\\
+&=R\ln(1+R^{-2})-\ln2+2(\arctan R-\pi/4).
+\end{aligned}
 $$
+Since $0\le R\ln(1+R^{-2})\le1/R\to0$,
+$$\int_1^\infty\ln(1+x^{-2})dx=\frac\pi2-\ln2.$$
 
 :::
 
-## Oscillation can replace absolute decay
+## Dirichlet & Abel
 
 ::: {.theorem}
 
 **Dirichlet.** If $F(t)=\int_a^t f$ is bounded and $g$ decreases to $0$, then $\int_a^\infty fg$ converges. For a differentiable $g$, parts bounds the tail by a constant times $g(u)$.
 
 :::
-
 
 ::: {.theorem}
 
@@ -73,11 +74,10 @@ It therefore has a limit. The monotone convergence used here concerns sequences 
 $$
 n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n.
 $$
-Use it only when the leading constant matters. For growth alone, ratios or logarithms are often enough. Wallis' formula fixes the constant in the lecture's derivation.
 
 :::
 
-## Principal value is a different limit
+## Principal value
 
 ::: {.example}
 
@@ -91,10 +91,9 @@ The ordinary integral over $\mathbb R$ converges only for $a=0$, giving $\pi/2$.
 
 :::
 
-
 ::: {.remark}
 
-**Check.** A finite symmetric limit can hide two divergent tails. Never cancel them before checking convergence.
+A finite symmetric limit can hide two divergent tails. Never cancel them before checking convergence.
 
 :::
 
@@ -112,7 +111,6 @@ For $f\ge0$, $F(R)=\int_a^R f$ is increasing. Thus $\int_a^\infty f$ converges i
 
 :::
 
-
 ::: {.remark}
 
 **Operations need limits.** Finite-interval linearity and inequalities pass to convergent improper limits. A substitution needs a monotone change of variables approaching the correct endpoint. In parts, the boundary term $uv$ must have a limit and at least one of the two improper integrals must converge; the identity then determines the other. Never write $\infty-\infty$ as a value.
@@ -120,7 +118,6 @@ For $f\ge0$, $F(R)=\int_a^R f$ is increasing. Thus $\int_a^\infty f$ converges i
 Limit comparison also has one-sided forms: $f/g\to0$ with $\int g$ convergent implies $\int f$ convergent; $f/g\to\infty$ with $\int g$ divergent implies $\int f$ divergent, for eventually nonnegative functions.
 
 :::
-
 
 ::: {.example}
 
@@ -135,7 +132,6 @@ If $\int|f|<\infty$ and $f\to0$, then $\int|f|^p<\infty$ for $p>1$: on a suffici
 
 :::
 
-
 ::: {.proof}
 
 **Stirling, Lecture 41.** Set $u_n=\ln(n!)-(n+\tfrac12)\ln n+n$. Taylor expansion of $\ln(1+1/n)$ gives
@@ -148,7 +144,7 @@ The companion bounds $(1+1/n)^n\uparrow e$ and $(1+1/n)^{n+1}\downarrow e$ follo
 
 :::
 
-## Check every endpoint — Lectures 42–43
+## Endpoint classification — Lectures 42–43
 
 ::: {.example}
 
@@ -168,13 +164,19 @@ For $0<p<q$, $\int_0^\infty dx/(x^p+x^q)$ converges iff $p<1<q$. A single compar
 
 :::
 
-
 ::: {.proof}
 
-**Dirichlet tail estimate.** If $|F|\le M$, then $\left|\int_u^v f\right|\le2M$. The second mean value formula gives $|\int_u^v fg|\le2Mg(u)$ when $g\downarrow0$. Cauchy proves convergence. For Abel, write $g=\ell+(g-\ell)$, where $\ell=\lim g$; use convergence for the constant part and Dirichlet for the remainder.
+**Dirichlet tail estimate.** Let $|F|\le M$ and $g\downarrow0$. For $v>u$, the second mean value formula gives some $\xi\in[u,v]$ with
+$$
+\begin{aligned}
+\int_u^v fg&=g(u)\int_u^\xi f,\\
+\left|\int_u^v fg\right|
+&=g(u)|F(\xi)-F(u)|\le2Mg(u)\longrightarrow0.
+\end{aligned}
+$$
+Cauchy gives convergence. For Abel, subtract $\ell=\lim g$ and apply Dirichlet to $g-\ell$ (or its negative); the constant part is $\ell\int f$.
 
 :::
-
 
 ## Three logarithmic integrals — Lecture 43
 
@@ -186,7 +188,6 @@ $$
 =-\int_0^1\frac{\ln t}{1+t^2}dt,
 \qquad \int_0^\infty\frac{\ln x}{1+x^2}dx=0.
 $$
-This is cancellation between two already convergent integrals, unlike a principal-value argument.
 
 :::
 
@@ -204,7 +205,6 @@ $$
 \int_0^{\pi/2}\ln(\sin x)dx=-\frac\pi2\ln2,
 \qquad \int_0^{\pi/2}\ln(\tan x)dx=0.
 $$
-For the last identity, subtract the two absolutely convergent logarithmic integrals. The endpoint checks justify every substitution and subtraction.
 
 :::
 

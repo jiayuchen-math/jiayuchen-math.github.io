@@ -1,12 +1,10 @@
 # MAT1011 · Final Review
 
-Lectures 1–49. Twelve topic-based revision weeks; week numbers are inferred, not the official timetable. Prepared for final revision, with selected homework examples and proof sketches.
+Lectures 1–49. Week numbers group topics and are not the official timetable.
 
 # Week 1 · Limits & continuity
 
-## Limits: the quantifiers do the work
-
-**Lectures 1–4.** Limits, limit laws, one-sided limits, continuity.
+## Limits
 
 $$
 \lim_{x\to a}f(x)=L
@@ -19,18 +17,21 @@ Choose $\delta$ after $\varepsilon$. It cannot depend on $x$. The value $f(a)$ i
 
 ::: {.example}
 
-**One estimate, one proof.** For $f(x)=x^2$ at $a=2$, first require $|x-2|<1$. Then
+**Example.** Prove $\lim_{x\to2}x^2=4$.
+
+Given $\varepsilon>0$, choose $\delta=\min\{1,\varepsilon/5\}$. If $0<|x-2|<\delta$, then
 $$
-|x^2-4|=|x-2||x+2|<5|x-2|,
-\qquad \delta=\min\{1,\varepsilon/5\}.
+\begin{aligned}
+|x+2|&\le |x-2|+4<5,\\
+|x^2-4|&=|x-2||x+2|<5\delta\le\varepsilon.
+\end{aligned}
 $$
-The preliminary bound controls the factor that still contains $x$.
 
 :::
 
-![week01: a geometric view of the main idea](figures/week01.png)
+![Week 1](figures/week01.png)
 
-## Algebra before limits
+## Limit laws
 
 For sums and products, take the limits of the factors. For a quotient, check that the denominator's limit is nonzero. Otherwise factor or rationalize first.
 
@@ -53,7 +54,7 @@ $|L-M|\le|L-f(x)|+|f(x)-M|<2|L-M|/3$, impossible.
 
 :::
 
-## A point has two sides
+## One-sided limits & continuity
 
 An interior two-sided limit exists exactly when both one-sided limits exist and agree.
 $$
@@ -68,14 +69,27 @@ Each side has a limit. The two-sided limit fails.
 
 :::
 
-
 ::: {.theorem}
 
-**Riemann's function, Lecture 4.** Set $T(p/q)=1/q$ for reduced rational $p/q$, $q>0$, and $T(x)=0$ for irrational $x$. It is continuous at every irrational and discontinuous at every rational. On a bounded interval only finitely many reduced rationals have denominator at most $N$. Avoid those finitely many points, then use $T\le1/N$.
+**Riemann's function — Lecture 4.** Set $T(p/q)=1/q$ for reduced rational $p/q$, $q>0$; set $T(x)=0$ for irrational $x$.
+
+$T$ is continuous exactly at the irrational points.
 
 :::
 
-## Try without differentiation
+::: {.proof}
+
+At irrational $a$, given $\varepsilon>0$, choose $N$ with $1/N<\varepsilon$.
+
+1. In $[a-1,a+1]$, the reduced rationals with denominator $q\le N$ form a finite set $E$.
+2. Choose $\delta<\min\{1,\operatorname{dist}(a,E)\}$. Every rational $x$ with $|x-a|<\delta$ has denominator $q>N$.
+3. Hence $|T(x)-T(a)|\le1/N<\varepsilon$.
+
+At rational $a=p/q$, choose irrational $x_n\to a$. Then $T(x_n)=0\not\to1/q=T(a)$.
+
+:::
+
+## Rationalization
 
 ::: {.example}
 
@@ -84,18 +98,16 @@ $$
 \frac{\sqrt{1+2x}-\sqrt{1-x}}{x}
 =\frac3{\sqrt{1+2x}+\sqrt{1-x}}\longrightarrow\frac32.
 $$
-Keep the punctured domain when cancelling $x$.
 
 :::
-
 
 ::: {.remark}
 
-**Before leaving.** Give an explicit $\delta$ for $\lim_{x\to-1}(3x+2)=-1$. Explain why changing one value preserves a limit but may destroy continuity.
+Give an explicit $\delta$ for $\lim_{x\to-1}(3x+2)=-1$. Explain why changing one value preserves a limit but may destroy continuity.
 
 :::
 
-## The trigonometric limit, before derivatives — Lecture 3
+## Trigonometric limits — Lecture 3
 
 ::: {.theorem}
 
@@ -110,7 +122,6 @@ For $0<x<\pi/2$, compare areas in the unit circle to get $\sin x<x<\tan x$. Henc
 
 :::
 
-
 ::: {.definition}
 
 **Failure of a limit.** Negating the definition gives
@@ -122,13 +133,11 @@ To disprove *every* proposed $L$, it is often shorter to find two approaches wit
 
 :::
 
-
 ::: {.remark}
 
 **Continuity examples.** A hole is removable when the finite limit exists. A jump has unequal finite one-sided limits. Infinite or oscillatory behavior cannot be repaired by changing one value. The step function jumps; $\sin(1/x)$ oscillates; $x^2\sin(1/x)$ becomes continuous when its value at $0$ is $0$.
 
 :::
-
 
 ::: {.exercise}
 
@@ -138,7 +147,6 @@ To disprove *every* proposed $L$, it is often shorter to find two approaches wit
 
 :::
 
-
 ::: {.remark .web-only}
 
 **Lecture route.** **L1:** Intuitive limits, rates and tangents; **L2:** Precise limit definition, quantifiers and nonexistence; **L3:** Limit laws, order, sandwich, one-sided and trigonometric limits; **L4:** Continuity, discontinuities and Riemann's function.
@@ -147,9 +155,7 @@ To disprove *every* proposed $L$, it is often shorter to find two approaches wit
 
 # Week 2 · Sequences & completeness
 
-## Continuity, sequences, completeness
-
-**Lectures 5–7.** Continuity on intervals, asymptotes, sequences, supremum and infimum.
+## Continuity & completeness
 
 ::: {.theorem}
 
@@ -157,14 +163,13 @@ To disprove *every* proposed $L$, it is often shorter to find two approaches wit
 
 :::
 
-
 ::: {.theorem}
 
 **Composition.** If $g(x)\to b$ and $f$ is continuous at $b$, then $f(g(x))\to f(b)$. Without continuity this can fail. For an outer limit alone, also control whether $g(x)=b$ near the limit point.
 
 :::
 
-![week02: a geometric view of the main idea](figures/week02.png)
+![Week 2](figures/week02.png)
 
 ## Asymptotes are limits
 
@@ -189,30 +194,43 @@ At $-\infty$, $\sqrt{x^2}=|x|=-x$. The same expression behaves like $-2x-1$.
 
 :::
 
-## A supremum is approached from below
+## Supremum & monotone convergence
 
 For a nonempty bounded-above $A\subset\mathbb R$,
 $$
 s=\sup A
 \iff
 \bigl(a\le s\ \forall a\in A\bigr)
-\ \text{and}\ 
+\ \text{and}\
 \bigl(\forall\varepsilon>0\ \exists a\in A:\ s-\varepsilon<a\bigr).
 $$
 The real-number completeness axiom guarantees $s$ exists. It need not belong to $A$.
 
 ::: {.example}
 
-**Monotone convergence — bridge to Lecture 41.** If $a_n\uparrow$ and $a_n\le M$, let $L=\sup\{a_n\}$. Choose $a_N>L-\varepsilon$. For $n\ge N$,
-$L-\varepsilon<a_N\le a_n\le L$.
+**Monotone convergence — Lecture 41.** If $a_n\uparrow$ and $a_n\le M$, completeness gives $L=\sup\{a_n:n\ge1\}$.
+
+For $\varepsilon>0$, the supremum property gives $a_N>L-\varepsilon$. Thus
+$$
+n\ge N\quad\Longrightarrow\quad
+L-\varepsilon<a_N\le a_n\le L
+\quad\Longrightarrow\quad |a_n-L|<\varepsilon.
+$$
 
 :::
 
-
 ::: {.example}
 
-**One recurrence — bridge to Lecture 41.** If $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$, then $1\le a_n<2$ and $a_{n+1}\ge a_n$ by induction. Hence $a_n\to L$, and only then
-$L=\sqrt{2+L}$ gives $L=2$.
+**Recurrence.** $a_1=1$, $a_{n+1}=\sqrt{2+a_n}$.
+$$
+\begin{aligned}
+1\le a_n<2&\Longrightarrow 1<a_{n+1}<2,\\
+a_{n+1}^2-a_n^2&=2+a_n-a_n^2=(2-a_n)(a_n+1)>0.
+\end{aligned}
+$$
+So $a_n\uparrow L\in[1,2]$. Passing to the limit gives
+$$L^2=L+2\quad\Longrightarrow\quad L=2.$$
+The fixed-point equation is used **after** convergence.
 
 :::
 
@@ -234,14 +252,13 @@ Take $N>1/\varepsilon$ for an $\varepsilon$–$N$ proof.
 
 :::
 
-
 ::: {.remark}
 
-**Keep the order.** A bounded sequence may oscillate. Solving the fixed-point equation does not prove convergence. For $A=(0,1)$, $\sup A=1$ but $\max A$ does not exist.
+A bounded sequence may oscillate. Solving the fixed-point equation does not prove convergence. For $A=(0,1)$, $\sup A=1$ but $\max A$ does not exist.
 
 :::
 
-## Infinite limits need their own quantifiers — Lecture 6
+## Infinite limits — Lecture 6
 
 ::: {.definition}
 
@@ -253,7 +270,6 @@ $$
 Also $f(x)\to+\infty$ as $x\to a^+$ means: for every $K>0$ there is $\delta>0$ such that $0<x-a<\delta\Rightarrow f(x)>K$. Reverse the relevant inequality for $-\infty$.
 
 :::
-
 
 ::: {.example}
 
@@ -277,7 +293,6 @@ A convergent sequence is bounded: bound its tail by $|L|+1$, then include the fi
 
 :::
 
-
 ::: {.definition}
 
 **Infimum.** $m=\inf A$ iff $m\le a$ for all $a\in A$ and, for every $\varepsilon>0$, some $a\in A$ satisfies $a<m+\varepsilon$. Equivalently $\inf A=-\sup(-A)$.
@@ -286,13 +301,18 @@ For $a_n=(-1)^n/n$, $\inf a_n=-1$ and $\sup a_n=1/2$, both attained. For $a_n=1/
 
 :::
 
-
 ::: {.proof}
 
-**IVT proof idea, Lecture 5.** For $f(a)<y<f(b)$, take the supremum of $\{x\in[a,b]:f(x)<y\}$. Continuity rules out both $f(c)<y$ and $f(c)>y$. Hence $f(c)=y$.
+**IVT — Lecture 5.** Suppose $f(a)<y<f(b)$ and set
+$$E=\{x\in[a,b]:f(x)<y\},\qquad c=\sup E.$$
+Continuity at the endpoints gives $a<c<b$.
+
+- If $f(c)<y$, continuity gives $f(x)<y$ just to the right of $c$, contradicting the upper bound.
+- If $f(c)>y$, continuity gives $f(x)>y$ just to the left of $c$, contradicting points of $E$ arbitrarily close to $c$.
+
+Therefore $f(c)=y$.
 
 :::
-
 
 ::: {.remark .web-only}
 
@@ -302,9 +322,7 @@ For $a_n=(-1)^n/n$, $\inf a_n=-1$ and $\sup a_n=1/2$, both attained. For $a_n=1/
 
 # Week 3 · Differentiation
 
-## Derivative = linear part + smaller error
-
-**Lectures 8–10.** Derivatives, rules, implicit and parametric differentiation, differentials.
+## Differentiability
 
 $$
 f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h
@@ -313,14 +331,15 @@ f(a+h)=f(a)+f'(a)h+o(h).
 $$
 Differentiability implies continuity because $h[f'(a)+o(1)]\to0$. The converse fails for $|x|$ at $0$.
 
-![week03: a geometric view of the main idea](figures/week03.png)
+![Week 3](figures/week03.png)
 
-## One family tests three properties
+## An oscillatory family
 
 Let $f_\alpha(0)=0$ and $f_\alpha(x)=|x|^\alpha\sin(1/x)$ for $x\ne0$, $\alpha>0$.
 
 - Continuous at $0$ for every $\alpha>0$.
-- Differentiable at $0$ exactly when $\alpha>1$, with derivative $0$.
+- Differentiable at $0$ exactly when $\alpha>1$, with derivative $0$:
+  $$\frac{f_\alpha(h)-f_\alpha(0)}h=\operatorname{sgn}(h)|h|^{\alpha-1}\sin(1/h).$$
 - Its derivative is continuous at $0$ exactly when $\alpha>2$.
 
 For $x>0$,
@@ -329,7 +348,7 @@ f_\alpha'(x)=\alpha x^{\alpha-1}\sin(1/x)-x^{\alpha-2}\cos(1/x).
 $$
 At $\alpha=2$ the derivative exists at $0$ but oscillates nearby. The negative side has the same magnitude estimates.
 
-## Rules worth writing correctly
+## Differentiation rules
 
 $$
 (fg)'=f'g+fg',\qquad
@@ -348,18 +367,22 @@ Induct using Pascal's identity.
 
 :::
 
-
 ::: {.example}
 
 **Implicit curve.** From $x^2+xy+y^2=3$,
 $$
 y'=-\frac{2x+y}{x+2y}.
 $$
-At $(1,1)$, $y'=-1$. Differentiating once more gives
-$2+2y'+2(y')^2+(x+2y)y''=0$, hence $y''=-2/3$.
+At $(1,1)$, $y'=-1$. Differentiate $(2x+y)+(x+2y)y'=0$:
+$$
+\begin{aligned}
+2+y'+(1+2y')y'+(x+2y)y''&=0,\\
+y''&=-\frac{2+2y'+2(y')^2}{x+2y},\\
+y''(1)&=-\frac{2-2+2}{3}=-\frac23.
+\end{aligned}
+$$
 
 :::
-
 
 ::: {.example}
 
@@ -385,18 +408,16 @@ The tangent-line approximation is just $3$. The first nonconstant term is quadra
 
 **Homework 4, Q2(a).**
 $[g(x^2+g(x))]'=g'(x^2+g(x))[2x+g'(x)]$.
-Work from the outermost function inward.
 
 :::
-
 
 ::: {.remark}
 
-**Check.** For a piecewise formula, compute the difference quotient at the joining point. Matching nearby derivative formulas alone does not establish differentiability there.
+For a piecewise formula, compute the difference quotient at the joining point. Matching nearby derivative formulas alone does not establish differentiability there.
 
 :::
 
-## What the derivative formulas mean — Lectures 8–9
+## Tangents & higher derivatives — Lectures 8–9
 
 ::: {.definition}
 
@@ -405,7 +426,6 @@ Work from the outermost function inward.
 The tangent at $(a,f(a))$ is $y-f(a)=f'(a)(x-a)$. Its normal has slope $-1/f'(a)$ when $f'(a)\ne0$; a horizontal tangent has a vertical normal.
 
 :::
-
 
 ::: {.theorem}
 
@@ -427,17 +447,15 @@ and $y'''=f'''(g)(g')^3+3f''(g)g'g''+f'(g)g'''$.
 
 :::
 
-
 ::: {.example}
 
 **Lecture 9, Example 1.2.11.** For $x^3+y^3=9xy$,
 $$
 y'=\frac{3y-x^2}{y^2-3x}.
 $$
-At $(2,4)$ the tangent is $y-4=\tfrac45(x-2)$; the normal is $y-4=-\tfrac54(x-2)$. Check that the point lies on the curve before differentiating.
+At $(2,4)$ the tangent is $y-4=\tfrac45(x-2)$; the normal is $y-4=-\tfrac54(x-2)$.
 
 :::
-
 
 ::: {.proof}
 
@@ -445,7 +463,7 @@ At $(2,4)$ the tangent is $y-4=\tfrac45(x-2)$; the normal is $y-4=-\tfrac54(x-2)
 
 :::
 
-## A differential is the best linear approximation — Lecture 10
+## Linear approximation — Lecture 10
 
 ::: {.example}
 
@@ -458,13 +476,11 @@ Thus $dy=x/2$ at $0$, and $|\Delta y-dy|\le x^2/2$. More generally, if $f(a+h)=f
 
 :::
 
-
 ::: {.remark}
 
-**Keep the hierarchy.** $f''$ exists on an interval $\Rightarrow f\in C^1$ there $\Rightarrow f$ differentiable $\Rightarrow f$ continuous. None of the converses holds in general. In particular, $x^2\sin(1/x)$ at $0$ separates differentiability from continuous differentiability.
+$f''$ exists on an interval $\Rightarrow f\in C^1$ there $\Rightarrow f$ differentiable $\Rightarrow f$ continuous. None of the converses holds in general. In particular, $x^2\sin(1/x)$ at $0$ separates differentiability from continuous differentiability.
 
 :::
-
 
 ::: {.remark .web-only}
 
@@ -474,9 +490,7 @@ Thus $dy=x/2$ at $0$, and $|\Delta y-dy|\le x^2/2$. More generally, if $f(a+h)=f
 
 # Week 4 · Mean value & Newton
 
-## Derivatives tell shape; hypotheses tell when
-
-**Lectures 11–14.** Extrema, mean value theorem, convexity, Newton iteration, antiderivatives.
+## Extrema
 
 ::: {.theorem}
 
@@ -484,16 +498,15 @@ Thus $dy=x/2$ at $0$, and $|\Delta y-dy|\le x^2/2$. More generally, if $f(a+h)=f
 
 :::
 
-
 ::: {.theorem}
 
 **Fermat.** An interior local extremum at a differentiability point has $f'(c)=0$. The function $x^3$ shows the converse fails.
 
 :::
 
-![week04: a geometric view of the main idea](figures/week04.png)
+![Week 4](figures/week04.png)
 
-## One theorem, several uses
+## Mean value theorem
 
 For $f\in C[a,b]$ differentiable on $(a,b)$, the mean value theorem gives
 $$
@@ -507,15 +520,17 @@ Subtract the secant line and apply Rolle.
 
 ::: {.example}
 
-**Homework 3, Q2(b).** If $f\in C[0,1]$ is differentiable on $(0,1)$ and $f(0)=0$, set $H(x)=(1-x)f(x)$. Since $H(0)=H(1)=0$, Rolle gives
+**Homework 3, Q2(b).** If $f\in C[0,1]$ is differentiable on $(0,1)$ and $f(0)=0$, set $H(x)=(1-x)f(x)$. Then $H(0)=H(1)=0$, and
 $$
-(1-c)f'(c)=f(c).
+\begin{aligned}
+H'(x)&=(1-x)f'(x)-f(x),\\
+0=H'(c)&=(1-c)f'(c)-f(c),\qquad c\in(0,1).
+\end{aligned}
 $$
-Choose the auxiliary function to make the desired expression its derivative.
 
 :::
 
-## One graph
+## Curve sketching
 
 ::: {.example}
 
@@ -534,18 +549,27 @@ $f''(c)=0$ alone gives neither an extremum nor an inflection point.
 
 :::
 
-## Newton comes from the tangent
+## Newton iteration
 
 $$
 x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
 $$
-For $f(x)=x^2-2$, $x_{n+1}=(x_n+2/x_n)/2$. With $x_0>0$, $x_1\ge\sqrt2$ and subsequent terms decrease to $\sqrt2$.
+For $f(x)=x^2-2$ and $x_0>0$,
 $$
-x_{n+1}-\sqrt2=\frac{(x_n-\sqrt2)^2}{2x_n}.
+\begin{aligned}
+x_{n+1}&=\frac12\left(x_n+\frac2{x_n}\right)\ge\sqrt2,\\
+x_{n+1}-x_n&=\frac{2-x_n^2}{2x_n}\le0\qquad(n\ge1).
+\end{aligned}
+$$
+Thus $x_n\downarrow L\ge\sqrt2$; $L=(L+2/L)/2$ gives $L=\sqrt2$. The error satisfies
+$$
+x_{n+1}-\sqrt2
+=\frac{x_n^2-2\sqrt2x_n+2}{2x_n}
+=\frac{(x_n-\sqrt2)^2}{2x_n}.
 $$
 For $f(x)=\sqrt{|x|}$ and $x_0\ne0$, Newton gives $x_{n+1}=-x_n$: no convergence.
 
-## Undoing a derivative
+## Antiderivatives
 
 An antiderivative $F$ satisfies $F'=f$. Two antiderivatives differ by a constant **on an interval**, by MVT. On a disconnected domain the constants may differ between components.
 
@@ -553,22 +577,32 @@ $$
 \int x^m\,dx=\frac{x^{m+1}}{m+1}+C\quad(m\ne-1),\qquad
 \int\cos x\,dx=\sin x+C.
 $$
-Differentiate an answer to check it.
 
-## The tests, with their conditions — Lectures 11–13
+## Rolle & derivative tests — Lectures 11–13
 
 ::: {.theorem}
 
 **Rolle.** If $f\in C[a,b]$, $f$ is differentiable on $(a,b)$ and $f(a)=f(b)$, then some $c\in(a,b)$ satisfies $f'(c)=0$.
 
-**Proof.** EVT gives extrema. If $f$ is not constant, at least one is attained in the interior; Fermat applies there. If $f$ is constant, every interior point works.
+:::
+
+::: {.proof}
+
+**Proof.** If $f$ is constant, every $c\in(a,b)$ works. Otherwise EVT gives an extremum whose value differs from $f(a)=f(b)$. It occurs in $(a,b)$, so Fermat gives $f'(c)=0$.
+
+For MVT, apply Rolle to
+$$h(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).$$
+Then $h'(c)=0$ gives $f'(c)=[f(b)-f(a)]/(b-a)$.
+
+:::
+
+::: {.theorem}
 
 **First derivative test.** At a critical point of a continuous function, a sign change $+\to-$ in $f'$ gives a local maximum, and $-\to+$ gives a local minimum. Without a sign change there is no such conclusion.
 
 **Second derivative test.** If $f'(c)=0$ and $f''$ is continuous near $c$, then $f''(c)>0$ gives a strict local minimum; $f''(c)<0$ gives a strict local maximum. The case $f''(c)=0$ is inconclusive.
 
 :::
-
 
 ::: {.definition}
 
@@ -582,7 +616,6 @@ An inflection point requires a change of concavity and a tangent, which may be v
 
 :::
 
-
 ::: {.example}
 
 **Lecture 13, curve sketch.** For $g(x)=(x+1)^2/(1+x^2)$, write $g=1+2x/(1+x^2)$. The earlier calculation gives a minimum $g(-1)=0$, a maximum $g(1)=2$, horizontal asymptote $y=1$ and inflection abscissae $-\sqrt3,0,\sqrt3$.
@@ -590,7 +623,6 @@ An inflection point requires a change of concavity and a tangent, which may be v
 Sketch in this order: domain and symmetry; intercepts and asymptotes; sign of $g'$; sign of $g''$; endpoint behavior.
 
 :::
-
 
 ::: {.example}
 
@@ -614,7 +646,6 @@ Check the derivative at $x=a$ separately. For a piecewise integrand, integrate o
 
 :::
 
-
 ::: {.remark .web-only}
 
 **Lecture route.** **L11:** EVT, Fermat, critical points, refraction, Rolle and MVT; **L12:** Monotonicity, extrema tests and convexity; **L13:** Inflection, curve sketching and Newton iteration; **L14:** Antiderivatives, indefinite integrals and piecewise joining.
@@ -623,9 +654,7 @@ Check the derivative at $x=a$ separately. For a piecewise integrand, integrate o
 
 # Week 5 · Riemann integration & FTC
 
-## Riemann integrals: all tags, fine partitions
-
-**Lectures 15–18.** Riemann sums, Darboux criterion, uniform continuity, integral laws, FTC.
+## Riemann integration
 
 For a bounded $f:[a,b]\to\mathbb R$ and $P:a=x_0<\cdots<x_n=b$,
 $$
@@ -646,9 +675,9 @@ Refining a partition raises $L$ and lowers $U$.
 
 :::
 
-![week05: a geometric view of the main idea](figures/week05.png)
+![Week 5](figures/week05.png)
 
-## The same criterion settles the examples
+## Integrability examples
 
 - Continuous on $[a,b]$: uniform continuity makes every subinterval oscillation small, so $U-L\le\varepsilon(b-a)$ for small mesh.
 - Monotone and bounded: an equal partition gives $U-L\le(b-a)|f(b)-f(a)|/n$.
@@ -658,16 +687,23 @@ Refining a partition raises $L$ and lowers $U$.
 
 Boundedness is required. Near an infinite endpoint or an unbounded singularity, use an improper integral.
 
-## Integrals preserve estimates
+## Riemann sums & estimates
 
 ::: {.example}
 
-**Lecture 15, without FTC.** For $f(x)=x^2$ on $[0,1]$, right endpoints give
+**Lecture 15 — without FTC.** For $f(x)=x^2$ on $[0,1]$, use $x_k=k/n$:
 $$
-\frac1n\sum_{k=1}^n\left(\frac kn\right)^2
-=\frac{n(n+1)(2n+1)}{6n^3}\longrightarrow\frac13.
+\begin{aligned}
+U_n&=\frac1{n^3}\sum_{k=1}^n k^2
+=\frac{(n+1)(2n+1)}{6n^2},\\
+L_n&=\frac1{n^3}\sum_{k=0}^{n-1} k^2
+=\frac{(n-1)(2n-1)}{6n^2},\\
+U_n-L_n&=\frac1n\longrightarrow0.
+\end{aligned}
 $$
-The equal-partition upper and lower sums differ by $1/n$. Every tagged sum lies between them, so $\int_0^1x^2dx=1/3$ directly from the definition.
+Darboux gives integrability. Since $L_n\le\int_0^1x^2dx\le U_n$ and both bounds tend to $1/3$,
+$$\int_0^1x^2dx=\frac13.$$
+Every tagged sum on these partitions is squeezed by the same bounds.
 
 :::
 
@@ -678,7 +714,7 @@ $$
 If $f$ is continuous and $g\ge0$ is integrable with $\int g>0$, then
 $\int fg=f(c)\int g$ for some $c\in[a,b]$.
 
-## FTC has two directions
+## Fundamental theorem of calculus
 
 For integrable $f$, let $F(x)=\int_a^x f(t)\,dt$. It is continuous. Wherever $f$ is continuous,
 $$
@@ -687,6 +723,22 @@ F'(x)=f(x),\qquad
 =\frac1h\int_x^{x+h}f(t)\,dt.
 $$
 If $G'=f$ and $f$ is integrable, then $\int_a^bf=G(b)-G(a)$.
+
+::: {.proof}
+
+**First direction.** At a continuity point $x$,
+$$
+\begin{aligned}
+\left|\frac{F(x+h)-F(x)}h-f(x)\right|
+&=\left|\frac1h\int_x^{x+h}[f(t)-f(x)]dt\right|\\
+&\le\sup_{|t-x|\le|h|}|f(t)-f(x)|\longrightarrow0.
+\end{aligned}
+$$
+**Second direction.** MVT on each subinterval gives
+$$G(b)-G(a)=\sum_i G'(\xi_i)\Delta x_i
+=S(f,P,\xi)\longrightarrow\int_a^b f.$$
+
+:::
 
 ::: {.example}
 
@@ -698,21 +750,19 @@ $$
 
 :::
 
-
 ::: {.example}
 
 **Homework 5 restriction.** That sheet forbids FTC. Use sums or Darboux estimates there, even though FTC is available later.
 
 :::
 
-
 ::: {.remark}
 
-**Check.** For a sign function jumping at $0$, the accumulated integral is continuous but not differentiable at $0$.
+For a sign function jumping at $0$, the accumulated integral is continuous but not differentiable at $0$.
 
 :::
 
-## The quantifiers behind integrability — Lectures 15–16
+## Darboux & uniform continuity — Lectures 15–16
 
 ::: {.definition}
 
@@ -726,7 +776,6 @@ The lower integral is $\underline J=\sup_P L(f,P)$; the upper integral is $\over
 
 :::
 
-
 ::: {.definition}
 
 **Uniform continuity.** For every $\varepsilon>0$ there is $\delta>0$ such that, for *all* $x,y$ in the domain,
@@ -737,7 +786,6 @@ Continuity permits $\delta$ to depend on the base point; uniform continuity does
 
 :::
 
-
 ::: {.proof}
 
 **Compactness step.** If uniform continuity on $[a,b]$ failed, choose $x_n,y_n$ with $|x_n-y_n|<1/n$ but $|f(x_n)-f(y_n)|\ge\varepsilon_0$. A subsequence of $x_n$ converges in $[a,b]$; the corresponding $y_n$ has the same limit. Continuity contradicts the last inequality.
@@ -745,7 +793,6 @@ Continuity permits $\delta$ to depend on the base point; uniform continuity does
 **One good partition is enough.** Given $P_0$ with small $U-L$, refine an arbitrary fine partition by $P_0$. Only the finitely many cells containing old partition points can change significantly. Their total length tends to $0$, and boundedness controls their contribution. This proves the mesh version of Darboux's criterion.
 
 :::
-
 
 ::: {.example}
 
@@ -755,7 +802,7 @@ The same split handles bounded functions whose discontinuities form a sequence w
 
 :::
 
-## Integral identities worth proving — Lectures 17–18
+## Integral identities — Lectures 17–18
 
 ::: {.theorem}
 
@@ -770,13 +817,11 @@ Expand $\int(f-tg)^2\ge0$ and require its quadratic discriminant to be nonpositi
 
 :::
 
-
 ::: {.remark}
 
 **FTC is local.** If $f$ is integrable and $|f|\le M$, its accumulated integral satisfies $|F(y)-F(x)|\le M|y-x|$. Thus $F$ is continuous even at a jump of $f$. For Riemann's function $T$, $F\equiv0$, so $F'=0$ everywhere although $T$ is not identically zero. The continuity hypothesis in $F'=f$ matters.
 
 :::
-
 
 ::: {.remark .web-only}
 
@@ -786,9 +831,7 @@ Expand $\int(f-tg)^2\ge0$ and require its quadratic discriminant to be nonpositi
 
 # Week 6 · Integral applications & logarithm
 
-## Integration rules and what an integral measures
-
-**Lectures 19–23.** Substitution, parts, area, volume, arc length, work, inverse functions, logarithm.
+## Substitution & parts
 
 $$
 \int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du,
@@ -800,13 +843,14 @@ For substitution, take $g\in C^1[a,b]$ and $f$ continuous on an interval contain
 ::: {.example}
 
 **Homework 6, Q1(a).**
+Set $u=x^3+2x+2$, so $du=(3x^2+2)dx$, with $u(0)=2$, $u(1)=5$.
 $$
-\int_0^1\frac{3x^2+2}{x^3+2x+2}\,dx=\ln\frac52.
+\int_0^1\frac{3x^2+2}{x^3+2x+2}\,dx
+=\int_2^5\frac{du}{u}
+=[\ln u]_2^5=\ln\frac52.
 $$
-The numerator is the derivative of the positive denominator.
 
 :::
-
 
 ::: {.example}
 
@@ -816,13 +860,12 @@ $$
 =\frac1n\sum_{k=1}^n\frac{k/n}{1+(k/n)^2}
 \longrightarrow\int_0^1\frac{x}{1+x^2}\,dx=\frac12\ln2.
 $$
-Identify the mesh and sample point before taking the limit.
 
 :::
 
-![week06: a geometric view of the main idea](figures/week06.png)
+![Week 6](figures/week06.png)
 
-## Draw one slice
+## Area, volume & arc length
 
 For upper curve $f$ and lower curve $g$,
 $$
@@ -838,11 +881,24 @@ $$
 L=\int_a^b\sqrt{1+(f')^2}\,dx,\qquad
 S=2\pi\int_a^b|f(x)|\sqrt{1+(f')^2}\,dx.
 $$
-For $y=x^3/12+1/x$, $1\le x\le4$, the square root becomes $x^2/4+1/x^2$. Thus $L=6$.
+
+::: {.example}
+
+**Arc length.** $y=x^3/12+1/x$, $1\le x\le4$.
+$$
+\begin{aligned}
+y'&=x^2/4-1/x^2,\\
+1+(y')^2&=(x^2/4+1/x^2)^2,\\
+L&=\int_1^4\left(\frac{x^2}{4}+\frac1{x^2}\right)dx
+=\left[\frac{x^3}{12}-\frac1x\right]_1^4=6.
+\end{aligned}
+$$
+
+:::
 
 Work is $\int F(x)\,dx$ with displacement and force in consistent units. A lifting problem needs a slice weight times its lifting distance.
 
-## Inverse means restricted domain
+## Inverse functions
 
 For a continuous strictly monotone $f$, the inverse exists on its image. If $f'(a)\ne0$,
 $$
@@ -858,7 +914,7 @@ $$
 $$
 For fixed $y>0$, differentiate $\ln(xy)-\ln x$ and evaluate at $x=1$. This proves the product law. Keep the positive domain when splitting logarithms.
 
-## Use symmetry before calculating — Lecture 19
+## Symmetry — Lecture 19
 
 ::: {.theorem}
 
@@ -871,7 +927,6 @@ For periodic $f$ of period $T$, the integral over any interval of length $T$ is 
 
 :::
 
-
 ::: {.example}
 
 **Trigonometric powers and Fourier-type integrals.** If a sine power is odd, save one $\sin x$ and substitute $u=\cos x$. If a cosine power is odd, save one $\cos x$ and use $u=\sin x$. For even powers use the half-angle identities.
@@ -880,11 +935,10 @@ Two applications of parts, with $n\ge1$ an integer, give
 $$
 \int_0^\pi x^2\cos(nx)\,dx=\frac{2\pi(-1)^n}{n^2}.
 $$
-Keep every boundary term. This is the basic calculation behind the lecture's Fourier-coefficient examples.
 
 :::
 
-## Two slices, one solid — Lectures 20–21
+## Shells & washers — Lectures 20–21
 
 ::: {.example}
 
@@ -899,7 +953,6 @@ $$
 The slice must be perpendicular to the rotation axis for washers, parallel for shells.
 
 :::
-
 
 ::: {.theorem}
 
@@ -923,7 +976,6 @@ The chain-rule argument alone would assume that the inverse is already different
 
 :::
 
-
 ::: {.theorem}
 
 **Logarithm facts.** $\ln$ is strictly increasing, strictly concave, and maps $(0,\infty)$ onto $\mathbb R$. For $x>-1$, $x\ne0$,
@@ -935,7 +987,6 @@ $\int x^n\ln x\,dx=x^{n+1}[\ln x/(n+1)-1/(n+1)^2]+C$ for $n\ne-1$.
 
 :::
 
-
 ::: {.remark .web-only}
 
 **Lecture route.** **L19:** Substitution, symmetry, parts, trigonometric powers and Fourier-type integrals; **L20:** Area, cross-sections, washers, shells, ellipses and ellipsoids; **L21:** Arc length, surfaces of revolution and work; **L22:** Inverse functions, continuity, range and derivative proof; **L23:** Logarithm definition, laws, estimates, derivatives and integrals.
@@ -945,8 +996,6 @@ $\int x^n\ln x\,dx=x^{n+1}[\ln x/(n+1)-1/(n+1)^2]+C$ for $n\ne-1$.
 # Week 7 · Exponential & inverse functions
 
 ## Exponentials and inverse functions
-
-**Lectures 24–27.** Exponentials, general powers, inverse trigonometric and hyperbolic functions.
 
 $\exp$ is the inverse of $\ln$, and $e=\exp(1)$.
 $$
@@ -965,9 +1014,9 @@ For $y=x^x$, $y'=x^x(1+\ln x)$.
 
 :::
 
-![week07: a geometric view of the main idea](figures/week07.png)
+![Week 7](figures/week07.png)
 
-## The number $e$ as a limit
+## Exponential limits
 
 $$
 \lim_{t\to0}\frac{\ln(1+t)}t=1,\qquad
@@ -976,7 +1025,7 @@ $$
 $$
 For fixed $a$, the base is positive for all sufficiently large $n$. Prove the first limit from $(\ln x)'$ at $1$, then take logarithms for the others.
 
-## Branch first, derivative second
+## Inverse trigonometric functions
 
 $$
 \begin{array}{c|c|c}
@@ -994,7 +1043,7 @@ $$
 \quad(a>0).
 $$
 
-## Hyperbolic functions keep the algebra
+## Hyperbolic functions
 
 $$
 \sinh x=\frac{e^x-e^{-x}}2,\qquad
@@ -1018,14 +1067,13 @@ $$
 
 :::
 
-
 ::: {.remark}
 
-**Check.** $\arcsin(\sin x)=x$ only on the principal interval. $\ln|x|$ differentiates to $1/x$ on each component of $x\ne0$.
+$\arcsin(\sin x)=x$ only on the principal interval. $\ln|x|$ differentiates to $1/x$ on each component of $x\ne0$.
 
 :::
 
-## Complete the function tables — Lectures 24–27
+## Function tables — Lectures 24–27
 
 ::: {.theorem}
 
@@ -1037,7 +1085,6 @@ $$
 The general power rule and $\int x^\alpha dx$ apply on $x>0$; the exponent $-1$ is the logarithmic exception.
 
 :::
-
 
 ::: {.definition}
 
@@ -1053,7 +1100,6 @@ $\arcsin x+\arccos x=\pi/2$, $\arctan x+\operatorname{arccot}x=\pi/2$, and $\ope
 
 :::
 
-
 ::: {.theorem}
 
 **Six hyperbolic functions.** In addition to $\sinh,\cosh,\tanh$, set $\coth=\cosh/\sinh$, $\operatorname{sech}=1/\cosh$, $\operatorname{csch}=1/\sinh$.
@@ -1064,10 +1110,9 @@ $$
 (\operatorname{csch}x)'&=-\operatorname{csch}x\coth x.
 \end{aligned}
 $$
-Also $\sinh2x=2\sinh x\cosh x$, $\cosh2x=\cosh^2x+\sinh^2x$, $1-\tanh^2x=\operatorname{sech}^2x$ and $\coth^2x-1=\operatorname{csch}^2x$. Read their antiderivatives by reversing the derivative rules.
+Also $\sinh2x=2\sinh x\cosh x$, $\cosh2x=\cosh^2x+\sinh^2x$, $1-\tanh^2x=\operatorname{sech}^2x$ and $\coth^2x-1=\operatorname{csch}^2x$.
 
 :::
-
 
 ::: {.definition}
 
@@ -1090,18 +1135,22 @@ For derivatives exclude the finite endpoints. To derive the first logarithmic fo
 
 :::
 
-
 ::: {.example}
 
-**Parts twice.** If $a^2+b^2>0$,
+**Parts twice.** For $a\ne0$, put $I=\int e^{ax}\sin bx\,dx$, $J=\int e^{ax}\cos bx\,dx$.
 $$
-\int e^{ax}\sin bx\,dx=
-\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
+\begin{aligned}
+I&=\frac{e^{ax}\sin bx}{a}-\frac ba J,\\
+J&=\frac{e^{ax}\cos bx}{a}+\frac ba I,\\
+\left(1+\frac{b^2}{a^2}\right)I
+&=\frac{e^{ax}\sin bx}{a}-\frac{be^{ax}\cos bx}{a^2}.
+\end{aligned}
 $$
-The cosine version has numerator $a\cos bx+b\sin bx$. Differentiate to check the signs.
+Thus, for $a^2+b^2>0$,
+$$I=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.$$
+The case $a=0$, $b\ne0$ follows by direct integration. The cosine numerator is $a\cos bx+b\sin bx$.
 
 :::
-
 
 ::: {.remark .web-only}
 
@@ -1111,9 +1160,7 @@ The cosine version has numerator $a\cos bx+b\sin bx$. Differentiate to check the
 
 # Week 8 · L’Hôpital & Taylor
 
-## Limits by derivatives; limits by polynomials
-
-**Lectures 28–31.** Cauchy MVT, L'Hôpital, orders of smallness, Taylor formula, error estimates.
+## L’Hôpital & Taylor
 
 ::: {.theorem}
 
@@ -1125,7 +1172,6 @@ Writing a ratio also needs a nonzero denominator.
 
 :::
 
-
 ::: {.theorem}
 
 **L'Hôpital.** For the $0/0$ or $\infty/\infty$ case, with differentiability on a punctured one-sided interval and $g'\ne0$, a limit of $f'/g'$ gives the corresponding limit of $f/g$. Check these conditions at each repetition.
@@ -1134,9 +1180,9 @@ Convert $0\cdot\infty$ into a quotient. For $f^g$ with $f>0$, study $g\ln f$. Su
 
 :::
 
-![week08: a geometric view of the main idea](figures/week08.png)
+![Week 8](figures/week08.png)
 
-## Keep exactly the order you need
+## Asymptotic expansions
 
 $$
 f=o(g)\iff f/g\to0,\qquad
@@ -1155,7 +1201,7 @@ e^x&=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3),\\
 \end{aligned}
 $$
 
-## A polynomial is not its remainder
+## Taylor remainders
 
 If $f\in C^{n+1}$ on an interval containing $a$ and $x$, then
 $$
@@ -1176,18 +1222,30 @@ $$
 
 :::
 
-
 ::: {.example}
 
-**Homework 9, Q2(a).**
+**Homework 9, Q2(a).** Expand $e^{\sin x}$ through degree five.
+
+Put $u=\sin x=x-x^3/6+x^5/120+o(x^5)$. Then
 $$
-e^{\sin x}=1+x+\frac{x^2}{2}-\frac{x^4}{8}
--\frac{x^5}{15}+o(x^5).
+\begin{aligned}
+u^2&=x^2-x^4/3+o(x^5),\\
+u^3&=x^3-x^5/2+o(x^5),\\
+u^4&=x^4+o(x^5),\qquad u^5=x^5+o(x^5).
+\end{aligned}
 $$
-Substitute $\sin x=x-x^3/6+x^5/120+o(x^5)$ into the exponential polynomial. Track every term through degree five.
+Substitute into $e^u=1+u+u^2/2+u^3/6+u^4/24+u^5/120+o(u^5)$:
+$$
+\begin{aligned}
+[x^3]&:\ -1/6+1/6=0,\\
+[x^4]&:\ -1/6+1/24=-1/8,\\
+[x^5]&:\ 1/120-1/12+1/120=-1/15.
+\end{aligned}
+$$
+Therefore
+$$e^{\sin x}=1+x+\frac{x^2}{2}-\frac{x^4}{8}-\frac{x^5}{15}+o(x^5).$$
 
 :::
-
 
 ::: {.theorem}
 
@@ -1200,7 +1258,21 @@ The bound applies while the iterates stay in that neighborhood.
 
 :::
 
-## What the tests do not say — Lectures 28–30
+::: {.proof}
+
+Taylor at $x_n$, evaluated at $r$, gives
+$$
+\begin{aligned}
+0=f(r)&=f(x_n)+f'(x_n)(r-x_n)
++\tfrac12f''(\xi_n)(r-x_n)^2,\\
+x_{n+1}-r&=\frac{f''(\xi_n)}{2f'(x_n)}(x_n-r)^2.
+\end{aligned}
+$$
+Taking absolute values gives the bound.
+
+:::
+
+## L’Hôpital: limits of the rule — Lectures 28–30
 
 ::: {.example}
 
@@ -1211,7 +1283,6 @@ $$
 has no limit. Failure of the derivative ratio does not disprove the original limit. Applying the rule to a quotient with a nonzero finite numerator or denominator is invalid.
 
 :::
-
 
 ::: {.theorem}
 
@@ -1226,10 +1297,9 @@ $$
 \int_0^x o(t^n)dt=o(x^{n+1}),\qquad
 \int_0^x O(t^n)dt=O(x^{n+1}).
 $$
-Bound the integrand by $\varepsilon|t|^n$ or $C|t|^n$ and integrate. Products and compositions also require tracking the order of every factor.
+Bound the integrand by $\varepsilon|t|^n$ or $C|t|^n$ and integrate.
 
 :::
-
 
 ::: {.remark}
 
@@ -1239,14 +1309,13 @@ A Peano polynomial at one point need not imply smoothness nearby. The flat funct
 
 :::
 
-
 ::: {.proof}
 
 **Uniqueness of the Taylor polynomial.** If two polynomials of degree at most $n$ differ by $o((x-a)^n)$, take their lowest nonzero coefficient, say of degree $k\le n$. Dividing by $(x-a)^k$ produces a nonzero constant on one side and a quantity tending to $0$ on the other. Thus the polynomials coincide.
 
 :::
 
-## Approximate an integral, then bound the error — Lecture 31
+## Integral approximation — Lecture 31
 
 ::: {.example}
 
@@ -1255,10 +1324,9 @@ $$
 \int_0^a e^{-t^2}dt
 =a-\frac{a^3}{3}+\frac{a^5}{10}+R,\qquad |R|\le\frac{a^7}{42}.
 $$
-Use the degree-two polynomial of $e^{-u}$ with $u=t^2$. Its remainder is bounded by $t^6/6$; integrate the bound. For limits with variable upper endpoints, expand the integrand first and integrate each retained term.
+Use the degree-two polynomial of $e^{-u}$ with $u=t^2$. Its remainder is bounded by $t^6/6$; integrate the bound.
 
 :::
-
 
 ::: {.remark .web-only}
 
@@ -1268,9 +1336,7 @@ Use the degree-two polynomial of $e^{-u}$ with $u=t^2$. Its remainder is bounded
 
 # Week 9 · Integration techniques
 
-## Choose a substitution that removes the obstruction
-
-**Lectures 32–37.** Trigonometric substitutions, rational functions, reduction formulas, second mean value formula, Euler substitutions.
+## Integration substitutions
 
 $$
 \begin{array}{c|c}
@@ -1293,9 +1359,9 @@ Use $x=a\sinh t$ and $\cosh^2t=(1+\cosh2t)/2$.
 
 :::
 
-![week09: a geometric view of the main idea](figures/week09.png)
+![Week 9](figures/week09.png)
 
-## Rational functions: factor before solving
+## Partial fractions
 
 First divide polynomials. Then factor the denominator over $\mathbb R$.
 
@@ -1304,18 +1370,24 @@ First divide polynomials. Then factor the denominator over $\mathbb R$.
 
 ::: {.example}
 
-**Homework 10, Q2(a).**
+**Homework 10, Q2(a).** Write
+$$\frac1{(x+1)^2(x+2)}=\frac A{x+1}+\frac B{(x+1)^2}+\frac C{x+2}.$$
+Clearing denominators gives
+$$1=A(x+1)(x+2)+B(x+2)+C(x+1)^2.$$
+At $x=-1$, $B=1$; at $x=-2$, $C=1$; the $x^2$ coefficient gives $A=-1$.
 $$
-\frac1{(x+1)^2(x+2)}
-=-\frac1{x+1}+\frac1{(x+1)^2}+\frac1{x+2}.
+\begin{aligned}
+\int_0^1\frac{dx}{(x+1)^2(x+2)}
+&=\left[-\ln(x+1)-\frac1{x+1}+\ln(x+2)\right]_0^1\\
+&=\ln\frac34+\frac12.
+\end{aligned}
 $$
-Thus its integral from $0$ to $1$ is $\ln(3/4)+1/2$.
 
 For a quadratic denominator, split the numerator into a multiple of its derivative and a constant, then complete the square. The two pieces produce a logarithm and an arctangent.
 
 :::
 
-## Reduce the exponent
+## Reduction formulas
 
 For $I_n=\int_0^{\pi/2}\sin^n x\,dx$,
 $$
@@ -1325,7 +1397,7 @@ $$
 Parts with $\sin^{n-1}x$ and $\sin x$ gives
 $I_n=(n-1)(I_{n-2}-I_n)$. The endpoint term vanishes. This is the route to Wallis products.
 
-## Two useful transforms from Lecture 37
+## Second mean value & substitutions — Lecture 37
 
 For continuous $f,g$ with $g\ge0$ decreasing,
 $$
@@ -1356,7 +1428,6 @@ $$
 Over $\mathbb R$, nonreal conjugate roots pair up into irreducible quadratics with real linear numerators.
 
 :::
-
 
 ::: {.proof}
 
@@ -1390,7 +1461,6 @@ Squaring cancels one quadratic term or a common factor; solve for $x$ rationally
 
 :::
 
-
 ::: {.theorem}
 
 **One more reduction formula, Lecture 34.** For $n\ge2$ and $J_n=\int(x^2+a^2)^{-n}dx$,
@@ -1402,7 +1472,7 @@ Differentiate $x/(x^2+a^2)^{n-1}$ to derive it; start with $J_1=a^{-1}\arctan(x/
 
 :::
 
-## Wallis gives a constant, not just convergence — Lecture 32
+## Wallis product — Lecture 32
 
 ::: {.theorem}
 
@@ -1415,10 +1485,8 @@ Since $I_{n+2}\le I_{n+1}\le I_n$ and $I_{n+2}/I_n=(n+1)/(n+2)\to1$, adjacent in
 $$
 \prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}\longrightarrow\frac\pi2.
 $$
-This supplies the constant in the later Stirling formula.
 
 :::
-
 
 ::: {.remark}
 
@@ -1426,8 +1494,7 @@ This supplies the constant in the later Stirling formula.
 
 :::
 
-
-## Standard answers to recognize — Lectures 33–34
+## Radical integrals — Lectures 33–34
 
 ::: {.example}
 
@@ -1456,7 +1523,6 @@ $$
 \int\frac{dx}{x^4-1}
 =\frac14\ln\left|\frac{x-1}{x+1}\right|-\frac12\arctan x+C.
 $$
-A logarithm comes from each real linear factor, and an arctangent from the irreducible quadratic. Differentiate the result to verify the decomposition.
 
 :::
 
@@ -1468,9 +1534,7 @@ A logarithm comes from each real linear factor, and an arctangent from the irred
 
 # Week 10 · Improper integrals
 
-## Improper integrals: split first, then take limits
-
-**Lectures 38–43.** Cauchy criterion, comparison, absolute convergence, monotone sequences, Dirichlet and Abel tests, endpoint singularities.
+## Improper integrals
 
 $$
 \int_a^\infty f=\lim_{R\to\infty}\int_a^R f,\qquad
@@ -1489,9 +1553,9 @@ Absolute convergence implies convergence by $|\int_u^v f|\le\int_u^v|f|$.
 
 :::
 
-![week10: a geometric view of the main idea](figures/week10.png)
+![Week 10](figures/week10.png)
 
-## The two power tests go in opposite directions
+## Power tests & comparison
 
 $$
 \int_1^\infty x^{-p}dx<\infty\iff p>1,\qquad
@@ -1505,23 +1569,26 @@ For nonnegative integrands, domination by a convergent integral proves convergen
 $$
 \int_1^\infty\ln(1+x^{-p})\,dx<\infty\iff p>1.
 $$
-Parts gives, at $p=2$,
+At $p=2$, integrate on $[1,R]$ first:
 $$
-\int_1^\infty\ln(1+x^{-2})\,dx
-=-\ln2+2\int_1^\infty\frac{dx}{1+x^2}
-=\frac\pi2-\ln2.
+\begin{aligned}
+\int_1^R\ln(1+x^{-2})dx
+&=[x\ln(1+x^{-2})]_1^R+2\int_1^R\frac{dx}{1+x^2}\\
+&=R\ln(1+R^{-2})-\ln2+2(\arctan R-\pi/4).
+\end{aligned}
 $$
+Since $0\le R\ln(1+R^{-2})\le1/R\to0$,
+$$\int_1^\infty\ln(1+x^{-2})dx=\frac\pi2-\ln2.$$
 
 :::
 
-## Oscillation can replace absolute decay
+## Dirichlet & Abel
 
 ::: {.theorem}
 
 **Dirichlet.** If $F(t)=\int_a^t f$ is bounded and $g$ decreases to $0$, then $\int_a^\infty fg$ converges. For a differentiable $g$, parts bounds the tail by a constant times $g(u)$.
 
 :::
-
 
 ::: {.theorem}
 
@@ -1543,11 +1610,10 @@ It therefore has a limit. The monotone convergence used here concerns sequences 
 $$
 n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n.
 $$
-Use it only when the leading constant matters. For growth alone, ratios or logarithms are often enough. Wallis' formula fixes the constant in the lecture's derivation.
 
 :::
 
-## Principal value is a different limit
+## Principal value
 
 ::: {.example}
 
@@ -1561,10 +1627,9 @@ The ordinary integral over $\mathbb R$ converges only for $a=0$, giving $\pi/2$.
 
 :::
 
-
 ::: {.remark}
 
-**Check.** A finite symmetric limit can hide two divergent tails. Never cancel them before checking convergence.
+A finite symmetric limit can hide two divergent tails. Never cancel them before checking convergence.
 
 :::
 
@@ -1582,7 +1647,6 @@ For $f\ge0$, $F(R)=\int_a^R f$ is increasing. Thus $\int_a^\infty f$ converges i
 
 :::
 
-
 ::: {.remark}
 
 **Operations need limits.** Finite-interval linearity and inequalities pass to convergent improper limits. A substitution needs a monotone change of variables approaching the correct endpoint. In parts, the boundary term $uv$ must have a limit and at least one of the two improper integrals must converge; the identity then determines the other. Never write $\infty-\infty$ as a value.
@@ -1590,7 +1654,6 @@ For $f\ge0$, $F(R)=\int_a^R f$ is increasing. Thus $\int_a^\infty f$ converges i
 Limit comparison also has one-sided forms: $f/g\to0$ with $\int g$ convergent implies $\int f$ convergent; $f/g\to\infty$ with $\int g$ divergent implies $\int f$ divergent, for eventually nonnegative functions.
 
 :::
-
 
 ::: {.example}
 
@@ -1605,7 +1668,6 @@ If $\int|f|<\infty$ and $f\to0$, then $\int|f|^p<\infty$ for $p>1$: on a suffici
 
 :::
 
-
 ::: {.proof}
 
 **Stirling, Lecture 41.** Set $u_n=\ln(n!)-(n+\tfrac12)\ln n+n$. Taylor expansion of $\ln(1+1/n)$ gives
@@ -1618,7 +1680,7 @@ The companion bounds $(1+1/n)^n\uparrow e$ and $(1+1/n)^{n+1}\downarrow e$ follo
 
 :::
 
-## Check every endpoint — Lectures 42–43
+## Endpoint classification — Lectures 42–43
 
 ::: {.example}
 
@@ -1638,13 +1700,19 @@ For $0<p<q$, $\int_0^\infty dx/(x^p+x^q)$ converges iff $p<1<q$. A single compar
 
 :::
 
-
 ::: {.proof}
 
-**Dirichlet tail estimate.** If $|F|\le M$, then $\left|\int_u^v f\right|\le2M$. The second mean value formula gives $|\int_u^v fg|\le2Mg(u)$ when $g\downarrow0$. Cauchy proves convergence. For Abel, write $g=\ell+(g-\ell)$, where $\ell=\lim g$; use convergence for the constant part and Dirichlet for the remainder.
+**Dirichlet tail estimate.** Let $|F|\le M$ and $g\downarrow0$. For $v>u$, the second mean value formula gives some $\xi\in[u,v]$ with
+$$
+\begin{aligned}
+\int_u^v fg&=g(u)\int_u^\xi f,\\
+\left|\int_u^v fg\right|
+&=g(u)|F(\xi)-F(u)|\le2Mg(u)\longrightarrow0.
+\end{aligned}
+$$
+Cauchy gives convergence. For Abel, subtract $\ell=\lim g$ and apply Dirichlet to $g-\ell$ (or its negative); the constant part is $\ell\int f$.
 
 :::
-
 
 ## Three logarithmic integrals — Lecture 43
 
@@ -1656,7 +1724,6 @@ $$
 =-\int_0^1\frac{\ln t}{1+t^2}dt,
 \qquad \int_0^\infty\frac{\ln x}{1+x^2}dx=0.
 $$
-This is cancellation between two already convergent integrals, unlike a principal-value argument.
 
 :::
 
@@ -1674,7 +1741,6 @@ $$
 \int_0^{\pi/2}\ln(\sin x)dx=-\frac\pi2\ln2,
 \qquad \int_0^{\pi/2}\ln(\tan x)dx=0.
 $$
-For the last identity, subtract the two absolutely convergent logarithmic integrals. The endpoint checks justify every substitution and subtraction.
 
 :::
 
@@ -1686,11 +1752,7 @@ For the last identity, subtract the two absolutely convergent logarithmic integr
 
 # Week 11 · Numerical series
 
-## A series is the limit of its partial sums
-
-**Lectures 44–46.** Positive series, ratio and root tests, alternating series, rearrangements, products, Dirichlet and Abel tests.
-
-The file named Lecture46 has “Lecture 45” on its cover. The numbering here follows the filename and the continuing section on general series.
+## Numerical series
 
 $$
 \sum_{n=1}^\infty a_n=S
@@ -1705,9 +1767,9 @@ $$
 $$
 The second statement follows by the integral test and $u=\ln x$.
 
-![week11: a geometric view of the main idea](figures/week11.png)
+![Week 11](figures/week11.png)
 
-## Match the test to the term
+## Convergence tests
 
 - **Comparison:** $0\le a_n\le Cb_n$ eventually and $\sum b_n<\infty$.
 - **Limit comparison:** $a_n/b_n\to c\in(0,\infty)$.
@@ -1727,13 +1789,26 @@ But $1/(k+\sqrt k)\ge1/(2k)$, so its series diverges.
 
 :::
 
-## Signs matter
+## Alternating series
 
 If $b_n\downarrow0$, then $\sum(-1)^{n-1}b_n$ converges and
 $$
 |S-s_N|\le b_{N+1}.
 $$
-The even partial sums increase, the odd partial sums decrease, and their gap tends to zero. This proves both convergence and the error bound.
+
+::: {.proof}
+
+Since $b_n\downarrow0$,
+$$
+\begin{aligned}
+s_{2n+2}-s_{2n}&=b_{2n+1}-b_{2n+2}\ge0,\\
+s_{2n+3}-s_{2n+1}&=-b_{2n+2}+b_{2n+3}\le0,\\
+s_{2n+1}-s_{2n}&=b_{2n+1}\longrightarrow0.
+\end{aligned}
+$$
+The two monotone subsequences share a limit $S$, with $s_{2n}\le S\le s_{2n+1}$. Trapping $S$ between successive partial sums gives $|S-s_N|\le b_{N+1}$.
+
+:::
 
 Absolute convergence implies convergence. A conditionally convergent series can change its sum under rearrangement. Grouping consecutive terms of a convergent series preserves its sum; arbitrarily regrouping a divergent series proves nothing.
 
@@ -1742,7 +1817,6 @@ Absolute convergence implies convergence. A conditionally convergent series can 
 **Dirichlet.** Bounded partial sums of $a_n$, together with $b_n\downarrow0$, imply convergence of $\sum a_nb_n$. Use summation by parts.
 
 :::
-
 
 ::: {.theorem}
 
@@ -1753,7 +1827,7 @@ More generally, one absolutely convergent factor and one convergent factor suffi
 
 :::
 
-## A tail estimate gives more than convergence
+## Tail estimates
 
 ::: {.example}
 
@@ -1780,7 +1854,6 @@ For $a\ne0$, $\sum_{n\ge0}ar^n=a/(1-r)$ when $|r|<1$; otherwise its terms fail t
 
 :::
 
-
 ::: {.example}
 
 **Integral test.** For positive decreasing $f$ on $[N,\infty)$, the series $\sum f(n)$ and $\int_N^\infty f$ have the same convergence behavior. Compare left and right rectangles. Their values are generally different.
@@ -1790,10 +1863,8 @@ $$
 \sum_{n\ge3}\frac1{n\ln n(\ln\ln n)^p}
 \text{ converges iff }p>1.
 $$
-The same method gives two-sided tail bounds, not just a yes-or-no test.
 
 :::
-
 
 ::: {.remark}
 
@@ -1803,7 +1874,7 @@ A liminf below $1$ is insufficient. Take $a_n=2^{-n}$ for odd $n$, $a_n=1/n$ for
 
 :::
 
-## What rearranging changes — Lecture 46
+## Rearrangements — Lecture 46
 
 ::: {.example}
 
@@ -1814,7 +1885,6 @@ $$
 After $n$ groups its sum is $H_{4n}-\tfrac12H_{2n}-\tfrac12H_n\to\tfrac32\ln2$. Thus conditional convergence cannot justify arbitrary rearrangement. Absolute convergence can: control the omitted tail by $\sum|a_n|$.
 
 :::
-
 
 ::: {.theorem}
 
@@ -1827,7 +1897,6 @@ This is discrete integration by parts. If $|A_k|\le M$ and $b_k\downarrow0$, its
 
 :::
 
-
 ::: {.example}
 
 **Oscillatory series.** For $0<\theta<2\pi$, geometric summation bounds $\sum_{k=1}^N e^{ik\theta}$. Hence both $\sum\sin(n\theta)/n$ and $\sum\cos(n\theta)/n$ converge by Dirichlet. At $\theta=0$, the cosine series is harmonic and diverges.
@@ -1836,13 +1905,11 @@ For two absolutely convergent series, rearranging the absolutely summable double
 
 :::
 
-
 ::: {.remark}
 
 **Comparison with signs.** Positive-term comparison cannot be applied directly to signed terms. Even $a_n/b_n\to1$ need not preserve convergence of general series: take $b_n=(-1)^n/\sqrt n$ and $a_n=b_n+1/n$. Their ratio tends to $1$, but only $\sum b_n$ converges.
 
 :::
-
 
 ::: {.remark .web-only}
 
@@ -1852,9 +1919,7 @@ For two absolutely convergent series, rearranging the absolutely summable double
 
 # Week 12 · First-order ODEs
 
-## First-order ODEs: equation, initial value, interval
-
-**Lectures 47–49.** Slope fields, initial value problems, Euler approximation, linear and separable equations, applications.
+## First-order ODEs
 
 For $y'=f(x,y)$, a solution is a differentiable function on an interval satisfying the equation at every point. An IVP also specifies $y(x_0)=y_0$.
 
@@ -1866,9 +1931,9 @@ For $y'=y^2$, $y(0)=1$, the solution $y=1/(1-x)$ has maximal interval $(-\infty,
 
 :::
 
-![week12: a geometric view of the main idea](figures/week12.png)
+![Week 12](figures/week12.png)
 
-## Linear: multiply once
+## Linear equations
 
 $$
 y'+P(x)y=Q(x),\qquad
@@ -1886,9 +1951,8 @@ $$
 (e^{2x}y)'=e^{3x},
 \qquad y=\frac13e^x+\frac23e^{-2x}.
 $$
-Substitute into both the equation and the initial condition.
 
-## Separable: find constant solutions first
+## Separable equations
 
 For $y'=g(x)h(y)$, roots of $h$ give constant solutions. On a region where $h(y)\ne0$,
 $$
@@ -1931,7 +1995,7 @@ For the egg example, $H_s=18$, $H_0=98$, $H(5)=38$ give $k=\ln4/5$. Reaching $20
 
 :::
 
-## What a solution claims — Lecture 47
+## Solutions & domains — Lecture 47
 
 ::: {.definition}
 
@@ -1940,7 +2004,6 @@ For the egg example, $H_s=18$, $H_0=98$, $H(5)=38$ give $k=\ln4/5$. Reaching $20
 For $y'=(2-y)/x$, the functions $y=2+C/x$ solve the equation on either half-line. Even $y\equiv2$ is not a solution on an interval containing $0$, because the equation itself is undefined there.
 
 :::
-
 
 ::: {.example}
 
@@ -1952,18 +2015,17 @@ The right-hand side is continuous, but its derivative in $y$ fails at $0$. Check
 
 :::
 
-
 ::: {.example}
 
 **Lecture 47, Euler's actual example.** For $y'=1+y$, $y(0)=1$, $h=0.1$,
 $$
 y_{n+1}=1.1y_n+0.1.
 $$
-The first five values are $1.2,1.42,1.662,1.9282,2.22102$. The exact solution is $y=2e^x-1$. Euler follows the slope at the *left* endpoint of each step; it does not use the unknown slope at the new point.
+The first five values are $1.2,1.42,1.662,1.9282,2.22102$. The exact solution is $y=2e^x-1$.
 
 :::
 
-## Keep the interval through the calculation — Lecture 48
+## A linear IVP — Lecture 48
 
 ::: {.example}
 
@@ -1971,23 +2033,27 @@ The first five values are $1.2,1.42,1.662,1.9282,2.22102$. The exact solution is
 $$
 (x^{-1/3}y)'=\frac{\ln x+1}{3x^{4/3}}.
 $$
-Integration gives
+Integrate by parts:
 $$
-y=Cx^{1/3}-\ln x-4,
-\qquad y=5x^{1/3}-\ln x-4\quad\text{for the IVP}.
+\begin{aligned}
+\int\frac{\ln x+1}{3x^{4/3}}dx
+&=-x^{-1/3}(\ln x+1)+\int x^{-4/3}dx\\
+&=-x^{-1/3}(\ln x+4)+C,\\
+y&=Cx^{1/3}-\ln x-4.
+\end{aligned}
 $$
-The interval $(0,\infty)$ is part of the answer.
+Now $y(1)=1$ gives $C-4=1$, so
+$$\boxed{y=5x^{1/3}-\ln x-4,\qquad x\in(0,\infty).}$$
 
 :::
-
 
 ::: {.remark}
 
-**Before separating.** List equilibrium solutions, identify where the factors being divided by vanish, then integrate on a remaining region. After obtaining an implicit relation, verify it solves the original equation. An initial condition selects a branch; a singular point may stop that branch even if an algebraic expression can be continued elsewhere.
+**Separation.** Dividing by $h(y)$ loses its equilibrium solutions. The initial value selects a branch; its domain must satisfy the original equation.
 
 :::
 
-## Calibrate the model — Lecture 49
+## Growth & cooling — Lecture 49
 
 ::: {.theorem}
 
@@ -1996,14 +2062,6 @@ The interval $(0,\infty)$ is part of the answer.
 Newton cooling models the difference from the ambient temperature: $H-H_s$, not $H$ itself. Estimate $k$ from an observed ratio, then solve for the requested time. Units of $k$ must be reciprocal time.
 
 :::
-
-
-::: {.proof}
-
-**Orthogonal trajectories.** Differentiate the original family and eliminate its parameter. Replace slope $m$ by $-1/m$ where meaningful, then solve the resulting ODE. For $xy=a$, this gives $y^2-x^2=C$; horizontal or vertical tangents require interpreting the geometry separately.
-
-:::
-
 
 ::: {.remark .web-only}
 

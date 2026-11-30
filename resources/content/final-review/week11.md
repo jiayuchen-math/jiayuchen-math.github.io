@@ -1,8 +1,4 @@
-## A series is the limit of its partial sums
-
-**Lectures 44–46.** Positive series, ratio and root tests, alternating series, rearrangements, products, Dirichlet and Abel tests.
-
-The file named Lecture46 has “Lecture 45” on its cover. The numbering here follows the filename and the continuing section on general series.
+## Numerical series
 
 $$
 \sum_{n=1}^\infty a_n=S
@@ -17,9 +13,9 @@ $$
 $$
 The second statement follows by the integral test and $u=\ln x$.
 
-![week11: a geometric view of the main idea](figures/week11.png)
+![Week 11](figures/week11.png)
 
-## Match the test to the term
+## Convergence tests
 
 - **Comparison:** $0\le a_n\le Cb_n$ eventually and $\sum b_n<\infty$.
 - **Limit comparison:** $a_n/b_n\to c\in(0,\infty)$.
@@ -39,13 +35,26 @@ But $1/(k+\sqrt k)\ge1/(2k)$, so its series diverges.
 
 :::
 
-## Signs matter
+## Alternating series
 
 If $b_n\downarrow0$, then $\sum(-1)^{n-1}b_n$ converges and
 $$
 |S-s_N|\le b_{N+1}.
 $$
-The even partial sums increase, the odd partial sums decrease, and their gap tends to zero. This proves both convergence and the error bound.
+
+::: {.proof}
+
+Since $b_n\downarrow0$,
+$$
+\begin{aligned}
+s_{2n+2}-s_{2n}&=b_{2n+1}-b_{2n+2}\ge0,\\
+s_{2n+3}-s_{2n+1}&=-b_{2n+2}+b_{2n+3}\le0,\\
+s_{2n+1}-s_{2n}&=b_{2n+1}\longrightarrow0.
+\end{aligned}
+$$
+The two monotone subsequences share a limit $S$, with $s_{2n}\le S\le s_{2n+1}$. Trapping $S$ between successive partial sums gives $|S-s_N|\le b_{N+1}$.
+
+:::
 
 Absolute convergence implies convergence. A conditionally convergent series can change its sum under rearrangement. Grouping consecutive terms of a convergent series preserves its sum; arbitrarily regrouping a divergent series proves nothing.
 
@@ -54,7 +63,6 @@ Absolute convergence implies convergence. A conditionally convergent series can 
 **Dirichlet.** Bounded partial sums of $a_n$, together with $b_n\downarrow0$, imply convergence of $\sum a_nb_n$. Use summation by parts.
 
 :::
-
 
 ::: {.theorem}
 
@@ -65,7 +73,7 @@ More generally, one absolutely convergent factor and one convergent factor suffi
 
 :::
 
-## A tail estimate gives more than convergence
+## Tail estimates
 
 ::: {.example}
 
@@ -92,7 +100,6 @@ For $a\ne0$, $\sum_{n\ge0}ar^n=a/(1-r)$ when $|r|<1$; otherwise its terms fail t
 
 :::
 
-
 ::: {.example}
 
 **Integral test.** For positive decreasing $f$ on $[N,\infty)$, the series $\sum f(n)$ and $\int_N^\infty f$ have the same convergence behavior. Compare left and right rectangles. Their values are generally different.
@@ -102,10 +109,8 @@ $$
 \sum_{n\ge3}\frac1{n\ln n(\ln\ln n)^p}
 \text{ converges iff }p>1.
 $$
-The same method gives two-sided tail bounds, not just a yes-or-no test.
 
 :::
-
 
 ::: {.remark}
 
@@ -115,7 +120,7 @@ A liminf below $1$ is insufficient. Take $a_n=2^{-n}$ for odd $n$, $a_n=1/n$ for
 
 :::
 
-## What rearranging changes — Lecture 46
+## Rearrangements — Lecture 46
 
 ::: {.example}
 
@@ -126,7 +131,6 @@ $$
 After $n$ groups its sum is $H_{4n}-\tfrac12H_{2n}-\tfrac12H_n\to\tfrac32\ln2$. Thus conditional convergence cannot justify arbitrary rearrangement. Absolute convergence can: control the omitted tail by $\sum|a_n|$.
 
 :::
-
 
 ::: {.theorem}
 
@@ -139,7 +143,6 @@ This is discrete integration by parts. If $|A_k|\le M$ and $b_k\downarrow0$, its
 
 :::
 
-
 ::: {.example}
 
 **Oscillatory series.** For $0<\theta<2\pi$, geometric summation bounds $\sum_{k=1}^N e^{ik\theta}$. Hence both $\sum\sin(n\theta)/n$ and $\sum\cos(n\theta)/n$ converge by Dirichlet. At $\theta=0$, the cosine series is harmonic and diverges.
@@ -148,13 +151,11 @@ For two absolutely convergent series, rearranging the absolutely summable double
 
 :::
 
-
 ::: {.remark}
 
 **Comparison with signs.** Positive-term comparison cannot be applied directly to signed terms. Even $a_n/b_n\to1$ need not preserve convergence of general series: take $b_n=(-1)^n/\sqrt n$ and $a_n=b_n+1/n$. Their ratio tends to $1$, but only $\sum b_n$ converges.
 
 :::
-
 
 ::: {.remark .web-only}
 

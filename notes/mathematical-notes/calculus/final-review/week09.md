@@ -1,6 +1,4 @@
-## Choose a substitution that removes the obstruction
-
-**Lectures 32–37.** Trigonometric substitutions, rational functions, reduction formulas, second mean value formula, Euler substitutions.
+## Integration substitutions
 
 $$
 \begin{array}{c|c}
@@ -23,9 +21,9 @@ Use $x=a\sinh t$ and $\cosh^2t=(1+\cosh2t)/2$.
 
 :::
 
-![week09: a geometric view of the main idea](figures/week09.png)
+![Week 9](figures/week09.png)
 
-## Rational functions: factor before solving
+## Partial fractions
 
 First divide polynomials. Then factor the denominator over $\mathbb R$.
 
@@ -34,18 +32,24 @@ First divide polynomials. Then factor the denominator over $\mathbb R$.
 
 ::: {.example}
 
-**Homework 10, Q2(a).**
+**Homework 10, Q2(a).** Write
+$$\frac1{(x+1)^2(x+2)}=\frac A{x+1}+\frac B{(x+1)^2}+\frac C{x+2}.$$
+Clearing denominators gives
+$$1=A(x+1)(x+2)+B(x+2)+C(x+1)^2.$$
+At $x=-1$, $B=1$; at $x=-2$, $C=1$; the $x^2$ coefficient gives $A=-1$.
 $$
-\frac1{(x+1)^2(x+2)}
-=-\frac1{x+1}+\frac1{(x+1)^2}+\frac1{x+2}.
+\begin{aligned}
+\int_0^1\frac{dx}{(x+1)^2(x+2)}
+&=\left[-\ln(x+1)-\frac1{x+1}+\ln(x+2)\right]_0^1\\
+&=\ln\frac34+\frac12.
+\end{aligned}
 $$
-Thus its integral from $0$ to $1$ is $\ln(3/4)+1/2$.
 
 For a quadratic denominator, split the numerator into a multiple of its derivative and a constant, then complete the square. The two pieces produce a logarithm and an arctangent.
 
 :::
 
-## Reduce the exponent
+## Reduction formulas
 
 For $I_n=\int_0^{\pi/2}\sin^n x\,dx$,
 $$
@@ -55,7 +59,7 @@ $$
 Parts with $\sin^{n-1}x$ and $\sin x$ gives
 $I_n=(n-1)(I_{n-2}-I_n)$. The endpoint term vanishes. This is the route to Wallis products.
 
-## Two useful transforms from Lecture 37
+## Second mean value & substitutions — Lecture 37
 
 For continuous $f,g$ with $g\ge0$ decreasing,
 $$
@@ -86,7 +90,6 @@ $$
 Over $\mathbb R$, nonreal conjugate roots pair up into irreducible quadratics with real linear numerators.
 
 :::
-
 
 ::: {.proof}
 
@@ -120,7 +123,6 @@ Squaring cancels one quadratic term or a common factor; solve for $x$ rationally
 
 :::
 
-
 ::: {.theorem}
 
 **One more reduction formula, Lecture 34.** For $n\ge2$ and $J_n=\int(x^2+a^2)^{-n}dx$,
@@ -132,7 +134,7 @@ Differentiate $x/(x^2+a^2)^{n-1}$ to derive it; start with $J_1=a^{-1}\arctan(x/
 
 :::
 
-## Wallis gives a constant, not just convergence — Lecture 32
+## Wallis product — Lecture 32
 
 ::: {.theorem}
 
@@ -145,10 +147,8 @@ Since $I_{n+2}\le I_{n+1}\le I_n$ and $I_{n+2}/I_n=(n+1)/(n+2)\to1$, adjacent in
 $$
 \prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}\longrightarrow\frac\pi2.
 $$
-This supplies the constant in the later Stirling formula.
 
 :::
-
 
 ::: {.remark}
 
@@ -156,8 +156,7 @@ This supplies the constant in the later Stirling formula.
 
 :::
 
-
-## Standard answers to recognize — Lectures 33–34
+## Radical integrals — Lectures 33–34
 
 ::: {.example}
 
@@ -186,7 +185,6 @@ $$
 \int\frac{dx}{x^4-1}
 =\frac14\ln\left|\frac{x-1}{x+1}\right|-\frac12\arctan x+C.
 $$
-A logarithm comes from each real linear factor, and an arctangent from the irreducible quadratic. Differentiate the result to verify the decomposition.
 
 :::
 

@@ -1,6 +1,4 @@
-## Continuity, sequences, completeness
-
-**Lectures 5–7.** Continuity on intervals, asymptotes, sequences, supremum and infimum.
+## Continuity & completeness
 
 ::: {.theorem}
 
@@ -8,14 +6,13 @@
 
 :::
 
-
 ::: {.theorem}
 
 **Composition.** If $g(x)\to b$ and $f$ is continuous at $b$, then $f(g(x))\to f(b)$. Without continuity this can fail. For an outer limit alone, also control whether $g(x)=b$ near the limit point.
 
 :::
 
-![week02: a geometric view of the main idea](figures/week02.png)
+![Week 2](figures/week02.png)
 
 ## Asymptotes are limits
 
@@ -40,30 +37,43 @@ At $-\infty$, $\sqrt{x^2}=|x|=-x$. The same expression behaves like $-2x-1$.
 
 :::
 
-## A supremum is approached from below
+## Supremum & monotone convergence
 
 For a nonempty bounded-above $A\subset\mathbb R$,
 $$
 s=\sup A
 \iff
 \bigl(a\le s\ \forall a\in A\bigr)
-\ \text{and}\ 
+\ \text{and}\
 \bigl(\forall\varepsilon>0\ \exists a\in A:\ s-\varepsilon<a\bigr).
 $$
 The real-number completeness axiom guarantees $s$ exists. It need not belong to $A$.
 
 ::: {.example}
 
-**Monotone convergence — bridge to Lecture 41.** If $a_n\uparrow$ and $a_n\le M$, let $L=\sup\{a_n\}$. Choose $a_N>L-\varepsilon$. For $n\ge N$,
-$L-\varepsilon<a_N\le a_n\le L$.
+**Monotone convergence — Lecture 41.** If $a_n\uparrow$ and $a_n\le M$, completeness gives $L=\sup\{a_n:n\ge1\}$.
+
+For $\varepsilon>0$, the supremum property gives $a_N>L-\varepsilon$. Thus
+$$
+n\ge N\quad\Longrightarrow\quad
+L-\varepsilon<a_N\le a_n\le L
+\quad\Longrightarrow\quad |a_n-L|<\varepsilon.
+$$
 
 :::
 
-
 ::: {.example}
 
-**One recurrence — bridge to Lecture 41.** If $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$, then $1\le a_n<2$ and $a_{n+1}\ge a_n$ by induction. Hence $a_n\to L$, and only then
-$L=\sqrt{2+L}$ gives $L=2$.
+**Recurrence.** $a_1=1$, $a_{n+1}=\sqrt{2+a_n}$.
+$$
+\begin{aligned}
+1\le a_n<2&\Longrightarrow 1<a_{n+1}<2,\\
+a_{n+1}^2-a_n^2&=2+a_n-a_n^2=(2-a_n)(a_n+1)>0.
+\end{aligned}
+$$
+So $a_n\uparrow L\in[1,2]$. Passing to the limit gives
+$$L^2=L+2\quad\Longrightarrow\quad L=2.$$
+The fixed-point equation is used **after** convergence.
 
 :::
 
@@ -85,14 +95,13 @@ Take $N>1/\varepsilon$ for an $\varepsilon$–$N$ proof.
 
 :::
 
-
 ::: {.remark}
 
-**Keep the order.** A bounded sequence may oscillate. Solving the fixed-point equation does not prove convergence. For $A=(0,1)$, $\sup A=1$ but $\max A$ does not exist.
+A bounded sequence may oscillate. Solving the fixed-point equation does not prove convergence. For $A=(0,1)$, $\sup A=1$ but $\max A$ does not exist.
 
 :::
 
-## Infinite limits need their own quantifiers — Lecture 6
+## Infinite limits — Lecture 6
 
 ::: {.definition}
 
@@ -104,7 +113,6 @@ $$
 Also $f(x)\to+\infty$ as $x\to a^+$ means: for every $K>0$ there is $\delta>0$ such that $0<x-a<\delta\Rightarrow f(x)>K$. Reverse the relevant inequality for $-\infty$.
 
 :::
-
 
 ::: {.example}
 
@@ -128,7 +136,6 @@ A convergent sequence is bounded: bound its tail by $|L|+1$, then include the fi
 
 :::
 
-
 ::: {.definition}
 
 **Infimum.** $m=\inf A$ iff $m\le a$ for all $a\in A$ and, for every $\varepsilon>0$, some $a\in A$ satisfies $a<m+\varepsilon$. Equivalently $\inf A=-\sup(-A)$.
@@ -137,13 +144,18 @@ For $a_n=(-1)^n/n$, $\inf a_n=-1$ and $\sup a_n=1/2$, both attained. For $a_n=1/
 
 :::
 
-
 ::: {.proof}
 
-**IVT proof idea, Lecture 5.** For $f(a)<y<f(b)$, take the supremum of $\{x\in[a,b]:f(x)<y\}$. Continuity rules out both $f(c)<y$ and $f(c)>y$. Hence $f(c)=y$.
+**IVT — Lecture 5.** Suppose $f(a)<y<f(b)$ and set
+$$E=\{x\in[a,b]:f(x)<y\},\qquad c=\sup E.$$
+Continuity at the endpoints gives $a<c<b$.
+
+- If $f(c)<y$, continuity gives $f(x)<y$ just to the right of $c$, contradicting the upper bound.
+- If $f(c)>y$, continuity gives $f(x)>y$ just to the left of $c$, contradicting points of $E$ arbitrarily close to $c$.
+
+Therefore $f(c)=y$.
 
 :::
-
 
 ::: {.remark .web-only}
 

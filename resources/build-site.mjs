@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 
 // Deployment only: leave authored notes, original records and their tests intact.
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +44,7 @@ export function publicFiles(directory=root, prefix='') {
 }
 
 export function buildSite() {
+  const quietAsset=name=>'/resources/assets/'+name+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'resources/assets',name))).digest('hex').slice(0,12);
   // Do not delete directories. Remove stale *files* only inside the fixed output.
   if(fs.existsSync(destination)) {
     const clean=directory=>{for(const entry of fs.readdirSync(directory,{withFileTypes:true})) {
@@ -60,7 +62,7 @@ export function buildSite() {
     if(relative.endsWith('.html')) {
       const canonical='https://jiayuchen-math.github.io/'+encodeURI(relative.replace(/index\.html$/, ''));
       bytes=Buffer.from(bytes.toString('utf8').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'')
-        .replace('</head>',`<link rel="canonical" href="${canonical}"></head>`));
+        .replace('</head>',`<link rel="canonical" href="${canonical}"><link rel="stylesheet" href="${quietAsset('quiet-reading.css')}"><script defer src="${quietAsset('quiet-reading.js')}"></script></head>`));
     }
     const target=path.join(destination,relative);
     fs.mkdirSync(path.dirname(target),{recursive:true});

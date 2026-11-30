@@ -1,6 +1,4 @@
-## First-order ODEs: equation, initial value, interval
-
-**Lectures 47–49.** Slope fields, initial value problems, Euler approximation, linear and separable equations, applications.
+## First-order ODEs
 
 For $y'=f(x,y)$, a solution is a differentiable function on an interval satisfying the equation at every point. An IVP also specifies $y(x_0)=y_0$.
 
@@ -12,9 +10,9 @@ For $y'=y^2$, $y(0)=1$, the solution $y=1/(1-x)$ has maximal interval $(-\infty,
 
 :::
 
-![week12: a geometric view of the main idea](figures/week12.png)
+![Week 12](figures/week12.png)
 
-## Linear: multiply once
+## Linear equations
 
 $$
 y'+P(x)y=Q(x),\qquad
@@ -32,9 +30,8 @@ $$
 (e^{2x}y)'=e^{3x},
 \qquad y=\frac13e^x+\frac23e^{-2x}.
 $$
-Substitute into both the equation and the initial condition.
 
-## Separable: find constant solutions first
+## Separable equations
 
 For $y'=g(x)h(y)$, roots of $h$ give constant solutions. On a region where $h(y)\ne0$,
 $$
@@ -77,7 +74,7 @@ For the egg example, $H_s=18$, $H_0=98$, $H(5)=38$ give $k=\ln4/5$. Reaching $20
 
 :::
 
-## What a solution claims — Lecture 47
+## Solutions & domains — Lecture 47
 
 ::: {.definition}
 
@@ -86,7 +83,6 @@ For the egg example, $H_s=18$, $H_0=98$, $H(5)=38$ give $k=\ln4/5$. Reaching $20
 For $y'=(2-y)/x$, the functions $y=2+C/x$ solve the equation on either half-line. Even $y\equiv2$ is not a solution on an interval containing $0$, because the equation itself is undefined there.
 
 :::
-
 
 ::: {.example}
 
@@ -98,18 +94,17 @@ The right-hand side is continuous, but its derivative in $y$ fails at $0$. Check
 
 :::
 
-
 ::: {.example}
 
 **Lecture 47, Euler's actual example.** For $y'=1+y$, $y(0)=1$, $h=0.1$,
 $$
 y_{n+1}=1.1y_n+0.1.
 $$
-The first five values are $1.2,1.42,1.662,1.9282,2.22102$. The exact solution is $y=2e^x-1$. Euler follows the slope at the *left* endpoint of each step; it does not use the unknown slope at the new point.
+The first five values are $1.2,1.42,1.662,1.9282,2.22102$. The exact solution is $y=2e^x-1$.
 
 :::
 
-## Keep the interval through the calculation — Lecture 48
+## A linear IVP — Lecture 48
 
 ::: {.example}
 
@@ -117,23 +112,27 @@ The first five values are $1.2,1.42,1.662,1.9282,2.22102$. The exact solution is
 $$
 (x^{-1/3}y)'=\frac{\ln x+1}{3x^{4/3}}.
 $$
-Integration gives
+Integrate by parts:
 $$
-y=Cx^{1/3}-\ln x-4,
-\qquad y=5x^{1/3}-\ln x-4\quad\text{for the IVP}.
+\begin{aligned}
+\int\frac{\ln x+1}{3x^{4/3}}dx
+&=-x^{-1/3}(\ln x+1)+\int x^{-4/3}dx\\
+&=-x^{-1/3}(\ln x+4)+C,\\
+y&=Cx^{1/3}-\ln x-4.
+\end{aligned}
 $$
-The interval $(0,\infty)$ is part of the answer.
+Now $y(1)=1$ gives $C-4=1$, so
+$$\boxed{y=5x^{1/3}-\ln x-4,\qquad x\in(0,\infty).}$$
 
 :::
-
 
 ::: {.remark}
 
-**Before separating.** List equilibrium solutions, identify where the factors being divided by vanish, then integrate on a remaining region. After obtaining an implicit relation, verify it solves the original equation. An initial condition selects a branch; a singular point may stop that branch even if an algebraic expression can be continued elsewhere.
+**Separation.** Dividing by $h(y)$ loses its equilibrium solutions. The initial value selects a branch; its domain must satisfy the original equation.
 
 :::
 
-## Calibrate the model — Lecture 49
+## Growth & cooling — Lecture 49
 
 ::: {.theorem}
 
@@ -142,14 +141,6 @@ The interval $(0,\infty)$ is part of the answer.
 Newton cooling models the difference from the ambient temperature: $H-H_s$, not $H$ itself. Estimate $k$ from an observed ratio, then solve for the requested time. Units of $k$ must be reciprocal time.
 
 :::
-
-
-::: {.proof}
-
-**Orthogonal trajectories.** Differentiate the original family and eliminate its parameter. Replace slope $m$ by $-1/m$ where meaningful, then solve the resulting ODE. For $xy=a$, this gives $y^2-x^2=C$; horizontal or vertical tangents require interpreting the geometry separately.
-
-:::
-
 
 ::: {.remark .web-only}
 

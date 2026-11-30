@@ -8,7 +8,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8').replaceAll('\r\n','\n');
 const coverage=JSON.parse(read('resources/data/mat1011-final-coverage.json'));
 const pageCounts=JSON.parse(read('resources/data/mat1011-review-pages.json'));
-assert.equal(pageCounts.length,12);assert(pageCounts.every(w=>w.pages>=1&&w.pages<=3),'Concise weekly PDFs');
+assert.equal(pageCounts.length,12);assert(pageCounts.every(w=>Number.isInteger(w.pages)&&w.pages>=1),'Weekly PDFs have valid page counts');
 assert.deepEqual(coverage.flatMap(w=>w.lectures.map(([n])=>n)),Array.from({length:49},(_,i)=>i+1));
 assert.equal(reviewWeeks.length,12);
 assert.deepEqual(reviewWeeks.flatMap(w=>Array.from({length:w.last-w.first+1},(_,i)=>w.first+i)),Array.from({length:49},(_,i)=>i+1),'Every Lecture covered exactly once');

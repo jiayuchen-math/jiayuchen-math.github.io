@@ -24,6 +24,10 @@ for(const relative of files) {
   if(relative.endsWith('.html')) {
     html++;
     const text=actual.toString('utf8');
+    if(text.includes('</head>')){
+      assert.equal((text.match(/quiet-reading\.css\?v=/g)||[]).length,1,relative+' shared reading style');
+      assert.equal((text.match(/quiet-reading\.js\?v=/g)||[]).length,1,relative+' shared reading controls');
+    }
     assert(!/(?:href|src|action|data-base|data-index)=["']\/en\//.test(text),relative+' old root-relative link');
     assert(!text.includes('https://github.com/jiayuchen-math/en/'),relative+' old GitHub edit link');
   }

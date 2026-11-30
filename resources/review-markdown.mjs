@@ -15,9 +15,11 @@ markdown.block.ruler.before('fence','review_card',(state,start,end,silent)=>{
  let close=start+1;while(close<end&&line(close)!==':::')close++;
  if(close===end)throw Error('Unclosed review card at line '+(start+1));
  if(silent)return true;
- const open=state.push('review_card_open','section',1);open.block=true;open.attrSet('class','note-card '+match[1]+(match[2]?' web-only':''));open.map=[start,close+1];
+ const tag=match[2]?'details':'section';
+ const open=state.push('review_card_open',tag,1);open.block=true;open.attrSet('class',match[2]?'note-index web-only':'note-card '+match[1]);open.map=[start,close+1];
+ if(match[2]){const label=state.push('html_block','',0);label.content='<summary>Lecture index</summary>\n'}
  const oldMax=state.lineMax;state.lineMax=close;state.md.block.tokenize(state,start+1,close);state.lineMax=oldMax;
- const shut=state.push('review_card_close','section',-1);shut.block=true;state.line=close+1;return true;
+ const shut=state.push('review_card_close',tag,-1);shut.block=true;state.line=close+1;return true;
 },{alt:['paragraph','reference','blockquote','list']});
 export function renderReview(source){
  const tokens=markdown.parse(source,{}),contents=[],used=new Set();

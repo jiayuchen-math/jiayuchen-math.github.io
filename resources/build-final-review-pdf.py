@@ -21,8 +21,8 @@ with tempfile.TemporaryDirectory(prefix='mat1011-review-',dir=temporary) as tmp:
         '--lua-filter=resources/final-review-pdf.lua','--include-in-header=resources/final-review-pdf-header.source',
         '--metadata=title:MAT1011 Final Review','--metadata=author:Jiayu Chen',
         '--metadata=date:Lectures 1–49 · 30 November 2026',
-        '-V','geometry:margin=15mm','-V','papersize:a4','-V','fontsize:10pt',
-        '-V','mainfont:TeX Gyre Pagella','-V','linestretch:1.02','-V','colorlinks:true',
+        '-V','geometry:margin=24mm','-V','papersize:a4','-V','fontsize:11pt',
+        '-V','mainfont:TeX Gyre Pagella','-V','linestretch:1.12','-V','colorlinks:true',
         '--toc','--toc-depth=1','-o',str(notes/'MAT1011-final-review.pdf')],cwd=root,env=environment,check=True)
 
 reader=PdfReader(notes/'MAT1011-final-review.pdf')

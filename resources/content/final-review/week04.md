@@ -1,6 +1,4 @@
-## Derivatives tell shape; hypotheses tell when
-
-**Lectures 11–14.** Extrema, mean value theorem, convexity, Newton iteration, antiderivatives.
+## Extrema
 
 ::: {.theorem}
 
@@ -8,16 +6,15 @@
 
 :::
 
-
 ::: {.theorem}
 
 **Fermat.** An interior local extremum at a differentiability point has $f'(c)=0$. The function $x^3$ shows the converse fails.
 
 :::
 
-![week04: a geometric view of the main idea](figures/week04.png)
+![Week 4](figures/week04.png)
 
-## One theorem, several uses
+## Mean value theorem
 
 For $f\in C[a,b]$ differentiable on $(a,b)$, the mean value theorem gives
 $$
@@ -31,15 +28,17 @@ Subtract the secant line and apply Rolle.
 
 ::: {.example}
 
-**Homework 3, Q2(b).** If $f\in C[0,1]$ is differentiable on $(0,1)$ and $f(0)=0$, set $H(x)=(1-x)f(x)$. Since $H(0)=H(1)=0$, Rolle gives
+**Homework 3, Q2(b).** If $f\in C[0,1]$ is differentiable on $(0,1)$ and $f(0)=0$, set $H(x)=(1-x)f(x)$. Then $H(0)=H(1)=0$, and
 $$
-(1-c)f'(c)=f(c).
+\begin{aligned}
+H'(x)&=(1-x)f'(x)-f(x),\\
+0=H'(c)&=(1-c)f'(c)-f(c),\qquad c\in(0,1).
+\end{aligned}
 $$
-Choose the auxiliary function to make the desired expression its derivative.
 
 :::
 
-## One graph
+## Curve sketching
 
 ::: {.example}
 
@@ -58,18 +57,27 @@ $f''(c)=0$ alone gives neither an extremum nor an inflection point.
 
 :::
 
-## Newton comes from the tangent
+## Newton iteration
 
 $$
 x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
 $$
-For $f(x)=x^2-2$, $x_{n+1}=(x_n+2/x_n)/2$. With $x_0>0$, $x_1\ge\sqrt2$ and subsequent terms decrease to $\sqrt2$.
+For $f(x)=x^2-2$ and $x_0>0$,
 $$
-x_{n+1}-\sqrt2=\frac{(x_n-\sqrt2)^2}{2x_n}.
+\begin{aligned}
+x_{n+1}&=\frac12\left(x_n+\frac2{x_n}\right)\ge\sqrt2,\\
+x_{n+1}-x_n&=\frac{2-x_n^2}{2x_n}\le0\qquad(n\ge1).
+\end{aligned}
+$$
+Thus $x_n\downarrow L\ge\sqrt2$; $L=(L+2/L)/2$ gives $L=\sqrt2$. The error satisfies
+$$
+x_{n+1}-\sqrt2
+=\frac{x_n^2-2\sqrt2x_n+2}{2x_n}
+=\frac{(x_n-\sqrt2)^2}{2x_n}.
 $$
 For $f(x)=\sqrt{|x|}$ and $x_0\ne0$, Newton gives $x_{n+1}=-x_n$: no convergence.
 
-## Undoing a derivative
+## Antiderivatives
 
 An antiderivative $F$ satisfies $F'=f$. Two antiderivatives differ by a constant **on an interval**, by MVT. On a disconnected domain the constants may differ between components.
 
@@ -77,22 +85,32 @@ $$
 \int x^m\,dx=\frac{x^{m+1}}{m+1}+C\quad(m\ne-1),\qquad
 \int\cos x\,dx=\sin x+C.
 $$
-Differentiate an answer to check it.
 
-## The tests, with their conditions — Lectures 11–13
+## Rolle & derivative tests — Lectures 11–13
 
 ::: {.theorem}
 
 **Rolle.** If $f\in C[a,b]$, $f$ is differentiable on $(a,b)$ and $f(a)=f(b)$, then some $c\in(a,b)$ satisfies $f'(c)=0$.
 
-**Proof.** EVT gives extrema. If $f$ is not constant, at least one is attained in the interior; Fermat applies there. If $f$ is constant, every interior point works.
+:::
+
+::: {.proof}
+
+**Proof.** If $f$ is constant, every $c\in(a,b)$ works. Otherwise EVT gives an extremum whose value differs from $f(a)=f(b)$. It occurs in $(a,b)$, so Fermat gives $f'(c)=0$.
+
+For MVT, apply Rolle to
+$$h(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).$$
+Then $h'(c)=0$ gives $f'(c)=[f(b)-f(a)]/(b-a)$.
+
+:::
+
+::: {.theorem}
 
 **First derivative test.** At a critical point of a continuous function, a sign change $+\to-$ in $f'$ gives a local maximum, and $-\to+$ gives a local minimum. Without a sign change there is no such conclusion.
 
 **Second derivative test.** If $f'(c)=0$ and $f''$ is continuous near $c$, then $f''(c)>0$ gives a strict local minimum; $f''(c)<0$ gives a strict local maximum. The case $f''(c)=0$ is inconclusive.
 
 :::
-
 
 ::: {.definition}
 
@@ -106,7 +124,6 @@ An inflection point requires a change of concavity and a tangent, which may be v
 
 :::
 
-
 ::: {.example}
 
 **Lecture 13, curve sketch.** For $g(x)=(x+1)^2/(1+x^2)$, write $g=1+2x/(1+x^2)$. The earlier calculation gives a minimum $g(-1)=0$, a maximum $g(1)=2$, horizontal asymptote $y=1$ and inflection abscissae $-\sqrt3,0,\sqrt3$.
@@ -114,7 +131,6 @@ An inflection point requires a change of concavity and a tangent, which may be v
 Sketch in this order: domain and symmetry; intercepts and asymptotes; sign of $g'$; sign of $g''$; endpoint behavior.
 
 :::
-
 
 ::: {.example}
 
@@ -137,7 +153,6 @@ $$
 Check the derivative at $x=a$ separately. For a piecewise integrand, integrate on each subinterval and choose constants so that the proposed primitive joins continuously; then check differentiability at the join. A jump in the integrand cannot be the derivative of a differentiable function on an interval.
 
 :::
-
 
 ::: {.remark .web-only}
 

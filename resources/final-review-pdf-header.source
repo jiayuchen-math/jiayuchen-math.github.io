@@ -4,22 +4,24 @@
 \usepackage{float}
 \floatplacement{figure}{H}
 \usepackage{caption}
-\captionsetup{font=small,skip=3pt}
-\definecolor{revieworange}{HTML}{FFF0E1}
-\definecolor{reviewgreen}{HTML}{E9F7E9}
-\definecolor{reviewpurple}{HTML}{EFEDFB}
-\definecolor{reviewblue}{HTML}{20549A}
-\tcbset{reviewbase/.style={enhanced,breakable,boxrule=0pt,leftrule=1pt,arc=0pt,outer arc=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,boxsep=1pt,before skip=3pt,after skip=3pt}}
+\captionsetup{font=small,skip=7pt}
+\definecolor{revieworange}{HTML}{FFECD9}
+\definecolor{reviewgreen}{HTML}{DFF6DF}
+\definecolor{reviewpurple}{HTML}{ECEAFF}
+\definecolor{reviewblue}{HTML}{2356B4}
+\tcbset{reviewbase/.style={enhanced,boxrule=0pt,arc=0pt,outer arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,boxsep=3pt,before skip=10pt,after skip=10pt}}
 \newtcolorbox{reviewdefinition}{reviewbase,colback=revieworange,colframe=orange!50!black}
 \newtcolorbox{reviewtheorem}{reviewbase,colback=revieworange,colframe=orange!50!black}
 \newtcolorbox{reviewexample}{reviewbase,colback=reviewgreen,colframe=green!40!black}
 \newtcolorbox{reviewremark}{reviewbase,colback=reviewpurple,colframe=violet!50!black}
 \newtcolorbox{reviewexercise}{reviewbase,colback=reviewgreen,colframe=green!40!black}
-\newenvironment{reviewproof}{\begingroup\color{reviewblue}}{\endgroup}
-\titlespacing*{\section}{0pt}{0pt}{9pt}
-\titlespacing*{\subsection}{0pt}{7pt}{4pt}
-\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
-\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
-\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{3pt}
+\newenvironment{reviewproof}{\par\addvspace{10pt}\needspace{5\baselineskip}\begingroup\color{reviewblue}}{\par\endgroup\addvspace{12pt}}
+\titlespacing*{\section}{0pt}{0pt}{20pt}
+\titlespacing*{\subsection}{0pt}{20pt}{10pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayskip}{11pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{11pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{8pt}
+\setlength{\belowdisplayshortskip}{8pt}
+\widowpenalty=10000
+\clubpenalty=10000

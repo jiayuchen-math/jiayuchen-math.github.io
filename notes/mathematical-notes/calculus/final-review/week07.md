@@ -1,7 +1,5 @@
 ## Exponentials and inverse functions
 
-**Lectures 24–27.** Exponentials, general powers, inverse trigonometric and hyperbolic functions.
-
 $\exp$ is the inverse of $\ln$, and $e=\exp(1)$.
 $$
 (e^x)'=e^x,\quad a^x=e^{x\ln a},\quad
@@ -19,9 +17,9 @@ For $y=x^x$, $y'=x^x(1+\ln x)$.
 
 :::
 
-![week07: a geometric view of the main idea](figures/week07.png)
+![Week 7](figures/week07.png)
 
-## The number $e$ as a limit
+## Exponential limits
 
 $$
 \lim_{t\to0}\frac{\ln(1+t)}t=1,\qquad
@@ -30,7 +28,7 @@ $$
 $$
 For fixed $a$, the base is positive for all sufficiently large $n$. Prove the first limit from $(\ln x)'$ at $1$, then take logarithms for the others.
 
-## Branch first, derivative second
+## Inverse trigonometric functions
 
 $$
 \begin{array}{c|c|c}
@@ -48,7 +46,7 @@ $$
 \quad(a>0).
 $$
 
-## Hyperbolic functions keep the algebra
+## Hyperbolic functions
 
 $$
 \sinh x=\frac{e^x-e^{-x}}2,\qquad
@@ -72,14 +70,13 @@ $$
 
 :::
 
-
 ::: {.remark}
 
-**Check.** $\arcsin(\sin x)=x$ only on the principal interval. $\ln|x|$ differentiates to $1/x$ on each component of $x\ne0$.
+$\arcsin(\sin x)=x$ only on the principal interval. $\ln|x|$ differentiates to $1/x$ on each component of $x\ne0$.
 
 :::
 
-## Complete the function tables — Lectures 24–27
+## Function tables — Lectures 24–27
 
 ::: {.theorem}
 
@@ -91,7 +88,6 @@ $$
 The general power rule and $\int x^\alpha dx$ apply on $x>0$; the exponent $-1$ is the logarithmic exception.
 
 :::
-
 
 ::: {.definition}
 
@@ -107,7 +103,6 @@ $\arcsin x+\arccos x=\pi/2$, $\arctan x+\operatorname{arccot}x=\pi/2$, and $\ope
 
 :::
 
-
 ::: {.theorem}
 
 **Six hyperbolic functions.** In addition to $\sinh,\cosh,\tanh$, set $\coth=\cosh/\sinh$, $\operatorname{sech}=1/\cosh$, $\operatorname{csch}=1/\sinh$.
@@ -118,10 +113,9 @@ $$
 (\operatorname{csch}x)'&=-\operatorname{csch}x\coth x.
 \end{aligned}
 $$
-Also $\sinh2x=2\sinh x\cosh x$, $\cosh2x=\cosh^2x+\sinh^2x$, $1-\tanh^2x=\operatorname{sech}^2x$ and $\coth^2x-1=\operatorname{csch}^2x$. Read their antiderivatives by reversing the derivative rules.
+Also $\sinh2x=2\sinh x\cosh x$, $\cosh2x=\cosh^2x+\sinh^2x$, $1-\tanh^2x=\operatorname{sech}^2x$ and $\coth^2x-1=\operatorname{csch}^2x$.
 
 :::
-
 
 ::: {.definition}
 
@@ -144,18 +138,22 @@ For derivatives exclude the finite endpoints. To derive the first logarithmic fo
 
 :::
 
-
 ::: {.example}
 
-**Parts twice.** If $a^2+b^2>0$,
+**Parts twice.** For $a\ne0$, put $I=\int e^{ax}\sin bx\,dx$, $J=\int e^{ax}\cos bx\,dx$.
 $$
-\int e^{ax}\sin bx\,dx=
-\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
+\begin{aligned}
+I&=\frac{e^{ax}\sin bx}{a}-\frac ba J,\\
+J&=\frac{e^{ax}\cos bx}{a}+\frac ba I,\\
+\left(1+\frac{b^2}{a^2}\right)I
+&=\frac{e^{ax}\sin bx}{a}-\frac{be^{ax}\cos bx}{a^2}.
+\end{aligned}
 $$
-The cosine version has numerator $a\cos bx+b\sin bx$. Differentiate to check the signs.
+Thus, for $a^2+b^2>0$,
+$$I=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.$$
+The case $a=0$, $b\ne0$ follows by direct integration. The cosine numerator is $a\cos bx+b\sin bx$.
 
 :::
-
 
 ::: {.remark .web-only}
 

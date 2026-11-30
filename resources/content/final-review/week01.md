@@ -1,6 +1,4 @@
-## Limits: the quantifiers do the work
-
-**Lectures 1–4.** Limits, limit laws, one-sided limits, continuity.
+## Limits
 
 $$
 \lim_{x\to a}f(x)=L
@@ -13,18 +11,21 @@ Choose $\delta$ after $\varepsilon$. It cannot depend on $x$. The value $f(a)$ i
 
 ::: {.example}
 
-**One estimate, one proof.** For $f(x)=x^2$ at $a=2$, first require $|x-2|<1$. Then
+**Example.** Prove $\lim_{x\to2}x^2=4$.
+
+Given $\varepsilon>0$, choose $\delta=\min\{1,\varepsilon/5\}$. If $0<|x-2|<\delta$, then
 $$
-|x^2-4|=|x-2||x+2|<5|x-2|,
-\qquad \delta=\min\{1,\varepsilon/5\}.
+\begin{aligned}
+|x+2|&\le |x-2|+4<5,\\
+|x^2-4|&=|x-2||x+2|<5\delta\le\varepsilon.
+\end{aligned}
 $$
-The preliminary bound controls the factor that still contains $x$.
 
 :::
 
-![week01: a geometric view of the main idea](figures/week01.png)
+![Week 1](figures/week01.png)
 
-## Algebra before limits
+## Limit laws
 
 For sums and products, take the limits of the factors. For a quotient, check that the denominator's limit is nonzero. Otherwise factor or rationalize first.
 
@@ -47,7 +48,7 @@ $|L-M|\le|L-f(x)|+|f(x)-M|<2|L-M|/3$, impossible.
 
 :::
 
-## A point has two sides
+## One-sided limits & continuity
 
 An interior two-sided limit exists exactly when both one-sided limits exist and agree.
 $$
@@ -62,14 +63,27 @@ Each side has a limit. The two-sided limit fails.
 
 :::
 
-
 ::: {.theorem}
 
-**Riemann's function, Lecture 4.** Set $T(p/q)=1/q$ for reduced rational $p/q$, $q>0$, and $T(x)=0$ for irrational $x$. It is continuous at every irrational and discontinuous at every rational. On a bounded interval only finitely many reduced rationals have denominator at most $N$. Avoid those finitely many points, then use $T\le1/N$.
+**Riemann's function — Lecture 4.** Set $T(p/q)=1/q$ for reduced rational $p/q$, $q>0$; set $T(x)=0$ for irrational $x$.
+
+$T$ is continuous exactly at the irrational points.
 
 :::
 
-## Try without differentiation
+::: {.proof}
+
+At irrational $a$, given $\varepsilon>0$, choose $N$ with $1/N<\varepsilon$.
+
+1. In $[a-1,a+1]$, the reduced rationals with denominator $q\le N$ form a finite set $E$.
+2. Choose $\delta<\min\{1,\operatorname{dist}(a,E)\}$. Every rational $x$ with $|x-a|<\delta$ has denominator $q>N$.
+3. Hence $|T(x)-T(a)|\le1/N<\varepsilon$.
+
+At rational $a=p/q$, choose irrational $x_n\to a$. Then $T(x_n)=0\not\to1/q=T(a)$.
+
+:::
+
+## Rationalization
 
 ::: {.example}
 
@@ -78,18 +92,16 @@ $$
 \frac{\sqrt{1+2x}-\sqrt{1-x}}{x}
 =\frac3{\sqrt{1+2x}+\sqrt{1-x}}\longrightarrow\frac32.
 $$
-Keep the punctured domain when cancelling $x$.
 
 :::
-
 
 ::: {.remark}
 
-**Before leaving.** Give an explicit $\delta$ for $\lim_{x\to-1}(3x+2)=-1$. Explain why changing one value preserves a limit but may destroy continuity.
+Give an explicit $\delta$ for $\lim_{x\to-1}(3x+2)=-1$. Explain why changing one value preserves a limit but may destroy continuity.
 
 :::
 
-## The trigonometric limit, before derivatives — Lecture 3
+## Trigonometric limits — Lecture 3
 
 ::: {.theorem}
 
@@ -104,7 +116,6 @@ For $0<x<\pi/2$, compare areas in the unit circle to get $\sin x<x<\tan x$. Henc
 
 :::
 
-
 ::: {.definition}
 
 **Failure of a limit.** Negating the definition gives
@@ -116,13 +127,11 @@ To disprove *every* proposed $L$, it is often shorter to find two approaches wit
 
 :::
 
-
 ::: {.remark}
 
 **Continuity examples.** A hole is removable when the finite limit exists. A jump has unequal finite one-sided limits. Infinite or oscillatory behavior cannot be repaired by changing one value. The step function jumps; $\sin(1/x)$ oscillates; $x^2\sin(1/x)$ becomes continuous when its value at $0$ is $0$.
 
 :::
-
 
 ::: {.exercise}
 
@@ -131,7 +140,6 @@ To disprove *every* proposed $L$, it is often shorter to find two approaches wit
 **Answers.** $-|f|\le f\le|f|$ gives one direction; $||f|-0|=|f-0|$ gives the other. The numerical limit is $3/2$.
 
 :::
-
 
 ::: {.remark .web-only}
 

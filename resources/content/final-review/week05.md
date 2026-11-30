@@ -1,6 +1,4 @@
-## Riemann integrals: all tags, fine partitions
-
-**Lectures 15–18.** Riemann sums, Darboux criterion, uniform continuity, integral laws, FTC.
+## Riemann integration
 
 For a bounded $f:[a,b]\to\mathbb R$ and $P:a=x_0<\cdots<x_n=b$,
 $$
@@ -21,9 +19,9 @@ Refining a partition raises $L$ and lowers $U$.
 
 :::
 
-![week05: a geometric view of the main idea](figures/week05.png)
+![Week 5](figures/week05.png)
 
-## The same criterion settles the examples
+## Integrability examples
 
 - Continuous on $[a,b]$: uniform continuity makes every subinterval oscillation small, so $U-L\le\varepsilon(b-a)$ for small mesh.
 - Monotone and bounded: an equal partition gives $U-L\le(b-a)|f(b)-f(a)|/n$.
@@ -33,16 +31,23 @@ Refining a partition raises $L$ and lowers $U$.
 
 Boundedness is required. Near an infinite endpoint or an unbounded singularity, use an improper integral.
 
-## Integrals preserve estimates
+## Riemann sums & estimates
 
 ::: {.example}
 
-**Lecture 15, without FTC.** For $f(x)=x^2$ on $[0,1]$, right endpoints give
+**Lecture 15 — without FTC.** For $f(x)=x^2$ on $[0,1]$, use $x_k=k/n$:
 $$
-\frac1n\sum_{k=1}^n\left(\frac kn\right)^2
-=\frac{n(n+1)(2n+1)}{6n^3}\longrightarrow\frac13.
+\begin{aligned}
+U_n&=\frac1{n^3}\sum_{k=1}^n k^2
+=\frac{(n+1)(2n+1)}{6n^2},\\
+L_n&=\frac1{n^3}\sum_{k=0}^{n-1} k^2
+=\frac{(n-1)(2n-1)}{6n^2},\\
+U_n-L_n&=\frac1n\longrightarrow0.
+\end{aligned}
 $$
-The equal-partition upper and lower sums differ by $1/n$. Every tagged sum lies between them, so $\int_0^1x^2dx=1/3$ directly from the definition.
+Darboux gives integrability. Since $L_n\le\int_0^1x^2dx\le U_n$ and both bounds tend to $1/3$,
+$$\int_0^1x^2dx=\frac13.$$
+Every tagged sum on these partitions is squeezed by the same bounds.
 
 :::
 
@@ -53,7 +58,7 @@ $$
 If $f$ is continuous and $g\ge0$ is integrable with $\int g>0$, then
 $\int fg=f(c)\int g$ for some $c\in[a,b]$.
 
-## FTC has two directions
+## Fundamental theorem of calculus
 
 For integrable $f$, let $F(x)=\int_a^x f(t)\,dt$. It is continuous. Wherever $f$ is continuous,
 $$
@@ -62,6 +67,22 @@ F'(x)=f(x),\qquad
 =\frac1h\int_x^{x+h}f(t)\,dt.
 $$
 If $G'=f$ and $f$ is integrable, then $\int_a^bf=G(b)-G(a)$.
+
+::: {.proof}
+
+**First direction.** At a continuity point $x$,
+$$
+\begin{aligned}
+\left|\frac{F(x+h)-F(x)}h-f(x)\right|
+&=\left|\frac1h\int_x^{x+h}[f(t)-f(x)]dt\right|\\
+&\le\sup_{|t-x|\le|h|}|f(t)-f(x)|\longrightarrow0.
+\end{aligned}
+$$
+**Second direction.** MVT on each subinterval gives
+$$G(b)-G(a)=\sum_i G'(\xi_i)\Delta x_i
+=S(f,P,\xi)\longrightarrow\int_a^b f.$$
+
+:::
 
 ::: {.example}
 
@@ -73,21 +94,19 @@ $$
 
 :::
 
-
 ::: {.example}
 
 **Homework 5 restriction.** That sheet forbids FTC. Use sums or Darboux estimates there, even though FTC is available later.
 
 :::
 
-
 ::: {.remark}
 
-**Check.** For a sign function jumping at $0$, the accumulated integral is continuous but not differentiable at $0$.
+For a sign function jumping at $0$, the accumulated integral is continuous but not differentiable at $0$.
 
 :::
 
-## The quantifiers behind integrability — Lectures 15–16
+## Darboux & uniform continuity — Lectures 15–16
 
 ::: {.definition}
 
@@ -101,7 +120,6 @@ The lower integral is $\underline J=\sup_P L(f,P)$; the upper integral is $\over
 
 :::
 
-
 ::: {.definition}
 
 **Uniform continuity.** For every $\varepsilon>0$ there is $\delta>0$ such that, for *all* $x,y$ in the domain,
@@ -112,7 +130,6 @@ Continuity permits $\delta$ to depend on the base point; uniform continuity does
 
 :::
 
-
 ::: {.proof}
 
 **Compactness step.** If uniform continuity on $[a,b]$ failed, choose $x_n,y_n$ with $|x_n-y_n|<1/n$ but $|f(x_n)-f(y_n)|\ge\varepsilon_0$. A subsequence of $x_n$ converges in $[a,b]$; the corresponding $y_n$ has the same limit. Continuity contradicts the last inequality.
@@ -120,7 +137,6 @@ Continuity permits $\delta$ to depend on the base point; uniform continuity does
 **One good partition is enough.** Given $P_0$ with small $U-L$, refine an arbitrary fine partition by $P_0$. Only the finitely many cells containing old partition points can change significantly. Their total length tends to $0$, and boundedness controls their contribution. This proves the mesh version of Darboux's criterion.
 
 :::
-
 
 ::: {.example}
 
@@ -130,7 +146,7 @@ The same split handles bounded functions whose discontinuities form a sequence w
 
 :::
 
-## Integral identities worth proving — Lectures 17–18
+## Integral identities — Lectures 17–18
 
 ::: {.theorem}
 
@@ -145,13 +161,11 @@ Expand $\int(f-tg)^2\ge0$ and require its quadratic discriminant to be nonpositi
 
 :::
 
-
 ::: {.remark}
 
 **FTC is local.** If $f$ is integrable and $|f|\le M$, its accumulated integral satisfies $|F(y)-F(x)|\le M|y-x|$. Thus $F$ is continuous even at a jump of $f$. For Riemann's function $T$, $F\equiv0$, so $F'=0$ everywhere although $T$ is not identically zero. The continuity hypothesis in $F'=f$ matters.
 
 :::
-
 
 ::: {.remark .web-only}
 
