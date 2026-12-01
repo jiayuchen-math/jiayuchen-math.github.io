@@ -18,6 +18,20 @@ export function migrateURLs(text) {
     .replace(/(["'`])\/en(?=\/|["'`?#])/g, '$1');
 }
 
+export function pdfLinksInNewTabs(html) {
+  // Skip script/style contents and comments when editing actual anchor tags.
+  return html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<a\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi, tag => {
+    if(!/^<a\s/i.test(tag)) return tag;
+    const href=tag.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    if(!href || !/\.pdf(?:[?#]|$)/i.test(href[1]??href[2]??href[3])) return tag;
+    const rel=tag.match(/\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const tokens=new Set((rel?.[1]??rel?.[2]??rel?.[3]??'').split(/\s+/).filter(Boolean));
+    tokens.add('noopener');
+    return tag.replace(/\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,'').slice(0,-1)
+      +` target="_blank" rel="${[...tokens].join(' ')}">`;
+  });
+}
+
 // Compatibility pages contain no copied notes, assets or downloads.
 export function legacyRedirectPage(relative) {
   const target='/'+encodeURI(relative.replace(/index\.html$/, ''));
@@ -61,7 +75,7 @@ export function buildSite() {
       ? Buffer.from(migrateURLs(source.toString('utf8'))) : source;
     if(relative.endsWith('.html')) {
       const canonical='https://jiayuchen-math.github.io/'+encodeURI(relative.replace(/index\.html$/, ''));
-      bytes=Buffer.from(bytes.toString('utf8').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'')
+      bytes=Buffer.from(pdfLinksInNewTabs(bytes.toString('utf8')).replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'')
         .replace('</head>',`<link rel="canonical" href="${canonical}"><link rel="stylesheet" href="${quietAsset('quiet-reading.css')}"><script defer src="${quietAsset('quiet-reading.js')}"></script></head>`));
     }
     const target=path.join(destination,relative);

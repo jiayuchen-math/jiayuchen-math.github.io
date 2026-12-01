@@ -20,8 +20,17 @@
   const group=disclosure('quiet-contents','contents','Contents','目录');toc.append(group);group.append(content);
  });
  const labels=()=>document.querySelectorAll('[data-quiet-label]:not([data-quiet-label=nav])').forEach(node=>{const next=node.dataset[zh()?'zh':'en'];if(node.textContent!==next)node.textContent=next});
+ const preparePdf=anchor=>{
+  if(!anchor?.href)return;
+  try{
+   const url=new URL(anchor.href);
+   if(!/^https?:$/.test(url.protocol)||!(/\.pdf$/i.test(decodeURIComponent(url.pathname))||url.hostname==='arxiv.org'&&url.pathname.startsWith('/pdf/')))return;
+   anchor.target='_blank';anchor.relList.add('noopener');
+  }catch{}
+ };
  const compact=()=>{
   observer.disconnect();
+  document.querySelectorAll('a[href]').forEach(preparePdf);
   document.querySelectorAll('.entry-actions').forEach(actions=>{
    const buttons=[...actions.querySelectorAll(':scope>button')];if(!buttons.length)return;
    let group=actions.querySelector(':scope>.quiet-entry-tools');if(!group){group=disclosure('quiet-entry-tools','tools','More','更多');actions.append(group)}
@@ -37,6 +46,7 @@
  };
  let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;compact()})}});
  document.addEventListener('interface-language-change',labels);
+ document.addEventListener('click',event=>preparePdf(event.target.closest?.('a[href]')),true);
  document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const open=document.activeElement?.closest('.quiet-settings[open],.quiet-entry-tools[open],.quiet-filter-tools[open]');if(open){open.open=false;open.firstElementChild.focus()}});
  document.addEventListener('click',event=>{const settings=top?.querySelector('.quiet-settings[open]');if(settings&&!settings.contains(event.target))settings.open=false});
  compact();
