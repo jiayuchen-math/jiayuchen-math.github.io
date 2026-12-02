@@ -78,7 +78,7 @@ assert.equal(translationCoverage('x.html',sample,approved).status,'body-translat
 assert.equal(translationCoverage('x.html',{...sample,body:'Changed'},approved).status,'needs-review');
 assert.equal(translationCoverage('x.html',sample,approved,'page',1).status,'needs-review');
 assert.equal(approved['x.html'].reviewed,'2026-10-19','Build never approves or dates a revision');
-const hub=live(read('resources/index.html'));assert.equal((hub.match(/class="task-links"/g)||[]).length,1);
+const hub=live(read('resources/index.html'));assert.equal((hub.match(/class="resource-index"/g)||[]).length,1);
 assert.equal((live(read('notes/reading-notes/library.html')).match(/class="editorial-record"/g)||[]).length,1);
 const topic='resources/topics/algebraic-geometry/index.html',guide=json('resources/search/index/guides.json').filter(e=>e.url==='/en/'+topic.replace('index.html',''));
 assert.equal(guide.length,1);assert(guide[0].aliases.includes('代数几何专题'));

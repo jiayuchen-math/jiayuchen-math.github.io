@@ -1,0 +1,28 @@
+.portal.portal-resource-home .portal-layout{display:block;max-width:820px;padding:40px 28px 70px}
+.portal-resource-home .portal-page-header{margin-bottom:32px}
+.portal-resource-home .portal-body{max-width:none}
+.portal-resource-home .resource-home .hub-search{margin:0 0 28px;padding:0;border:0;background:transparent}
+.resource-search-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.portal-resource-home .hub-search>div{display:flex;align-items:center;gap:18px}
+.portal-resource-home .hub-search input{min-width:0;flex:1;width:100%;font-size:15px}
+.portal-resource-home .hub-search button{flex:none;font:14px/1.6 var(--portal-ui)}
+.resource-index{margin:0 0 34px}
+.resource-index>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--line)}
+.resource-index dt{font-size:19px;font-weight:500}
+.resource-index dt a{color:var(--text)}
+.resource-index dt a:hover{color:var(--link)}
+.resource-index dd{margin:0;color:var(--muted);font:14px/1.8 var(--portal-ui)}
+.resource-more>details{margin:0;padding:8px 0}
+.resource-more>details>summary{width:fit-content;font:15px/1.9 var(--portal-ui);color:var(--text)}
+.resource-more ul{list-style:none;padding:6px 0 10px 20px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px}
+.resource-more li{margin:5px 0!important;font:14px/1.8 var(--portal-ui)}
+.resource-more .resource-about{margin-top:15px}
+.resource-more .resource-about>summary{font-size:12px;color:var(--muted)}
+.resource-about .recent-edits,.resource-about .editorial-record{margin-top:20px;padding:0;border:0;background:transparent}
+.resource-about h2{font-size:17px!important;margin:25px 0 12px!important}
+.resource-about .recent-edits ul{display:block;padding:0}
+.resource-about .recent-edits li{margin-bottom:18px!important}
+.resource-about p{font-size:13px;line-height:1.85}
+.resource-about .knowledge-meta{font-size:11px}
+.portal-resource-home .portal-footer{margin-top:42px}
+@media(max-width:600px){.portal.portal-resource-home .portal-layout{padding:28px 22px 60px}.resource-index>div{grid-template-columns:1fr;gap:4px;padding:15px 0}.resource-index dt{font-size:19px}.resource-index dd{font-size:13px}.resource-more ul{grid-template-columns:1fr}.portal-resource-home .portal-page-header{margin-bottom:26px}}

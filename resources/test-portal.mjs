@@ -689,11 +689,12 @@ if(!options.has('--business-only')&&!options.has('--baseline'))await check('revi
 });
 if(!options.has('--business-only')&&!options.has('--baseline'))await check('resource organization, notes separation and useful contents',()=>{
  const hub=read('resources/index.html');
- for(const label of ['Learn Mathematics','Reference &amp; Reading','Study &amp; Careers'])assert(hub.includes(label),'Resource group '+label);
- assert(hub.indexOf('id="subjects"')<hub.indexOf('class="resource-group"'),'Subjects precede collection groups');
- assert.equal((hub.match(/class="resource-group"/g)||[]).length,3);
+ assert(hub.includes('portal-resource-home'));
+ assert(!hub.includes('class="portal-sidebar"'),'Resource entrance has no duplicate navigation');
+ for(const url of ['/en/notes/reading-notes/library/catalogue.html','/en/resources/encyclopedia/','/en/resources/terminology/','/en/resources/links/'])assert(hub.includes('href="'+url+'"'),'Primary resource remains reachable');
+ for(const id of ['subjects','learn','careers'])assert(hub.includes('<details id="'+id+'">'),'Secondary entrances start collapsed: '+id);
  assert(hub.includes('href="/en/notes/"'),'Separate personal notes entrance');
- for(const file of ['resources/index.html','resources/links/index.html','notes/reading-notes/library/catalogue.html']){
+ for(const file of ['resources/links/index.html','notes/reading-notes/library/catalogue.html']){
   const html=read(file);
   assert.equal((html.match(/class="portal-nav-section"/g)||[]).length,3,file+' grouped navigation');
   assert(html.includes('href="/en/notes/"'),file+' Notes navigation');

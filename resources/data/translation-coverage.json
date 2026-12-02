@@ -1600,9 +1600,9 @@
       "file": "resources/index.html",
       "status": "body-translated",
       "scope": "page",
-      "sourceHash": "780d8f650a2acb06d14ebc96ec37b179cf09fb3923a394b4c4f910f86de1e87d",
-      "approvedSourceHash": "780d8f650a2acb06d14ebc96ec37b179cf09fb3923a394b4c4f910f86de1e87d",
-      "reviewed": "2026-11-03"
+      "sourceHash": "5ab99a435dea3650e8e06acaa82703ee081ec6a084255e8bad848f906a4fc651",
+      "approvedSourceHash": "5ab99a435dea3650e8e06acaa82703ee081ec6a084255e8bad848f906a4fc651",
+      "reviewed": "2026-12-02"
     },
     {
       "file": "resources/library-paths/abstract-algebra.html",

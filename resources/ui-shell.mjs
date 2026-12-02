@@ -99,13 +99,14 @@ export function shell({ title, body, url, kind = 'directory', active = '', toc =
   const section = sectionFor(pathname);
   const current = active || section.id;
   const inNotes = ['notes',...noteSections.map(item=>item.id)].includes(current);
+  const resourceHome = pathname === '/en/resources/';
   const topCurrent = kind === 'home' ? 'home' : current === 'search' ? 'search' : inNotes ? 'notes' : 'resources';
   const navigationGroups = [
     ['learn-navigation','Learn Mathematics',[subjects,sections[4],studyAdvice,bookshelf]],
     ['reference-navigation','Reference & Reading',[sections[1],sections[2],sections[3],sections[5]]],
     ['careers-navigation','Study & Careers',studySections],
   ];
-  const sidebar = kind === 'home'||inNotes ? '' : `<aside class="portal-sidebar" aria-label="Resources navigation">
+  const sidebar = kind === 'home'||inNotes||resourceHome ? '' : `<aside class="portal-sidebar" aria-label="Resources navigation">
 <details class="portal-navigation" id="portal-navigation" data-portal-nav open>
 <summary>Browse resources</summary>
 <nav aria-label="Resource sections"><ul><li>${link(sections[0],current)}</li></ul>${navigationGroups.map(([id,label,items])=>`<section class="portal-nav-section" aria-labelledby="${id}"><h2 id="${id}">${escape(label)}</h2><ul>${items.map(item=>`<li>${link(item,current)}</li>`).join('')}</ul></section>`).join('')}</nav></details></aside>`;
@@ -132,7 +133,7 @@ ${head}
 <script src="${asset('language.js')}" type="module"></script>
 <script src="${asset('learning-context.js')}" type="module"></script>
 ${pageScripts.map(scriptTag).join('\n')}
-</head><body class="portal portal-${kind}${contents ? ' portal-has-toc' : ''}${inNotes?' portal-personal-notes':''}">
+</head><body class="portal portal-${kind}${contents ? ' portal-has-toc' : ''}${inNotes?' portal-personal-notes':''}${resourceHome?' portal-resource-home':''}">
 <a class="skip-link" href="#portal-main">Skip to content</a>
 <header class="portal-topbar"><nav aria-label="Main navigation">${top.map(item => link(item, topCurrent)).join('')}<button id="theme-toggle" type="button" aria-label="Switch color theme">Theme</button><button id="language-toggle" type="button" lang="zh-Hans" hidden>中文</button></nav></header>
 <div class="portal-layout">${sidebar}

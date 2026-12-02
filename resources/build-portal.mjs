@@ -21,6 +21,7 @@ import {subjectTranslationHTML,translationPayload} from './subject-translations.
 import {translateRouteLabels,routeTranslations} from './route-translations.mjs';
 import {homeTranslationBlocks} from './home-translations.mjs';
 import {personalNotesPage} from './personal-notes.mjs';
+import {resourceHome} from './resource-home.mjs';
 import {createLibraryTranslations} from './library-translations.mjs';
 import {polishPage,conciseText} from './concise-copy.mjs';
 import {translationCoverage,readTranslationApprovals,focusedPages,coverageTable,compilationRecord} from './editorial-support.mjs';
@@ -375,31 +376,8 @@ export function buildPortal({root,books,links,programs,researchers,merged,resear
  homeBody=homeBody.replace(/<p\b(?=[^>]*\bclass="tagline")[^>]*>[\s\S]*?<\/p>/g,'');
  const homeCopy=homeBody;
  addPage('index.html','Jiayu Chen',homeCopy+translationPayload(homeTranslationBlocks(homeCopy)),'home');
- const hubGroups=[
-  ['learn','Learn Mathematics',[
-   ['Learning paths','/en/resources/library-paths/','Follow a direction from its first questions to more advanced reading.'],
-   ['Study advice','/en/resources/links/study-advice.html','Reading books, working through proofs, writing and beginning research.'],
-   ['Algebraic geometry topics','/en/resources/topics/algebraic-geometry/','From a first scheme course to later branches, with readings and the background each one needs.'],
-  ]],
-  ['reference','Reference & Reading',[
-   ['Library','/en/notes/reading-notes/library/catalogue.html',`${books.length} books, lecture notes and papers. Free-to-read material is selected by default.`],
-   ['Encyclopedia','/en/resources/encyclopedia/','Concept explanations and guides to open references.'],
-   ['Terminology & Translations','/en/resources/terminology/','English–Chinese terms, their meanings and distinctions.'],
-   ['Web resources','/en/resources/links/','Courses, archives, tools and mathematical communities.'],
-   ['Contribute or report an issue','/en/resources/encyclopedia/contributing.html','Suggest a correction, recommend a resource, or propose a short article.'],
-  ]],
-  ['careers','Study & Careers',[
-   ['Programs','/en/resources/study-careers/','Search degree and research routes by destination, level and application time.'],
-   ['Researchers','/en/resources/study-careers/researchers.html','Find published research interests and official contact information.'],
-   ['Application guides & experiences','/en/resources/study-careers/guides.html','Preparation guidance, with a separate collection of applicant accounts.'],
-  ]],
- ];
- const searchForm=`<form action="/en/resources/search/" class="hub-search"><label for="hub-q">Search across the collection</label><div><input id="hub-q" name="q" type="search" placeholder="A concept, author, research topic or university"><button>Search</button></div></form>`;
- const subjectLandings={foundations:'foundations.html',algebra:'algebra.html',analysis:'analysis.html','geometry-topology':'geometry-topology.html','number-theory':'number-theory.html',combinatorics:'discrete-mathematics.html',probability:'probability-dynamics/probability.html',dynamics:'probability-dynamics/dynamics.html','category-theory':'algebra/category-theory.html'};
- const tasks='<nav aria-label="Start here"><ul class="task-links">'+[['/en/notes/reading-notes/library.html','Find course materials'],['/en/resources/library-paths/','Understand a subject'],['/en/resources/search/?type=encyclopedia','Look up a concept'],['/en/resources/study-careers/','Prepare for further study']].map(([url,label])=>'<li>'+link(url,label)+'</li>').join('')+'</ul></nav>';
- const hubBody=`<p>Texts, ideas and pathways for learning mathematics.</p>${searchForm}${tasks}<section id="subjects" class="hub-subjects"><h2>Explore by subject</h2><ul class="subject-links">${Object.entries(areas).map(([id,a])=>'<li>'+link('/en/notes/reading-notes/library/'+subjectLandings[id],a.title)+'</li>').join('\n')}</ul></section>${hubGroups.map(([id,label,cards])=>`<section class="resource-group" id="${id}"><h2>${E(label)}</h2><div class="cards">${cards.map(([title,url,description])=>`<section class="card"><h3>${link(url,title)}</h3><p>${E(description)}</p></section>`).join('')}</div></section>`).join('')}${renderRevisionList(learningEdition.revisions)}<p class="personal-notes-link">Looking for my own work? ${link('/en/notes/','Personal notes')}.</p>`;
- const hubChinese=translateEntranceHTML(hubBody),hubNote={en:'Begin with a course guide when you want to study, and a concept entry when a particular word is blocking the reading. The topic page is a selected route through existing material, not another copy of the library.',zh:'想系统学一门课，可以先看学科学习说明；只是读到一个不熟悉的词，就先查概念。专题页从已有资料中做选择，不再复制一份书库。'};
- bilingualPage('resources/index.html',{title:'Mathematics Resources',body:hubBody+compilationRecord(hubNote)},{title:'数学资源',body:hubChinese.html+compilationRecord({...hubNote,locale:'zh'})},'directory',{untranslated:hubChinese.untranslated.length});
+ const hub=resourceHome({areas,revisions:learningEdition.revisions}),hubChinese=resourceHome({areas,revisions:learningEdition.revisions,locale:'zh'});
+ bilingualPage('resources/index.html',hub,hubChinese,'directory',{head:'<link rel="stylesheet" href="/en/resources/assets/resource-home.css?v='+digest(read('resources/assets/resource-home.css')).slice(0,12)+'">'});
  const workIds=Object.fromEntries(books.map(book=>[stable('library',book.url.replace(/\/$/,'')),book]));
  const topicArgs={books,workIds,knowledge,readings:conceptReadings};
  const agTopic=algebraicGeometryTopic(topicArgs),agChinese=algebraicGeometryTopic({...topicArgs,locale:'zh'}),agFile='resources/topics/algebraic-geometry/index.html';
