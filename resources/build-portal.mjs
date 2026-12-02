@@ -160,7 +160,6 @@ export function buildPortal({root,books,links,programs,researchers,merged,resear
   });
   if(file.startsWith('resources/library-paths/'))extra.scripts=[...(extra.scripts||[]),'/en/resources/assets/paths.js'];
   body=body.replace(/<!-- banana-study:start -->[\s\S]*?<!-- banana-study:end -->/g,'')+bananaStudyReading(file);
-  if(file==='notes/mathematical-notes/page.html')body='<!-- final-review:start --><p><strong>'+link('/en/'+reviewDirectory+'/','MAT1011 Final Review · 12 weeks · Lectures 1–49')+'</strong> · '+link('/en/'+reviewDirectory+'/MAT1011-final-review.pdf','PDF')+'</p><!-- final-review:end -->'+body;
   let output=shell({title,body,url:href(file.replace(/index\.html$/,'')),kind,...extra});
   if(extra.translatedTitle)output=output.replace('<title>','<title id="translated-document-title">').replace('<h1>','<h1 id="translated-page-title">').replace('<span aria-current="page">','<span id="translated-breadcrumb-title" aria-current="page">');
   save(file,polishPage(output,file));
