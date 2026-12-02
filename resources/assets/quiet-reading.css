@@ -9,5 +9,7 @@ body.portal{font-size:18px;line-height:1.95}.portal-topbar{position:absolute;bor
 @media(min-width:1024px){.portal-layout:has(.portal-sidebar){grid-template-columns:160px minmax(0,1fr)}.portal-sidebar{width:auto;max-width:100%}}
 /* Notes use a single column; the wide-screen sidebar positioning must not follow the TOC into it. */
 .portal-personal-notes .portal-toc{position:static;top:auto;grid-column:auto;grid-row:auto;max-height:none;overflow:visible}
+/* Temporarily retire the two entrances while keeping their archived pages and URLs. */
+.resource-index>div:has(a[href*="/resources/encyclopedia/"]),.resource-index>div:has(a[href*="/resources/terminology/"]),.portal-sidebar li:has(>a[href*="/resources/encyclopedia/"]),.portal-sidebar li:has(>a[href*="/resources/terminology/"]){display:none}
 @media(max-width:650px){.portal-topbar>nav{gap:14px;padding-inline:18px}.portal-topbar a{font-size:12px}.portal-topbar a:first-child{font-size:16px}.portal-layout,.portal-personal-notes .portal-layout{padding:28px 20px 65px}.portal-topbar{--portal-top:58px}.portal-page-header{margin-bottom:28px}.portal-breadcrumbs{font-size:10px}.portal-body h2{font-size:23px;margin-top:38px}body.portal{font-size:17px;line-height:1.9}.quiet-settings{margin:0;font-size:13px}}
 @media print{.quiet-settings,.quiet-entry-tools,.quiet-filter-tools,.portal-toc{display:none}.portal-layout{padding:0}.portal-body{max-width:none}}
